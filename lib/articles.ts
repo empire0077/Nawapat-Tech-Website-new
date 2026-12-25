@@ -321,7 +321,34 @@ export const articles: Article[] = [
       {
         heading: 'Strategic Integration Strategy',
         body: 'Instead of standalone chat interfaces, true enterprise value comes from embedding Generative AI directly into core application APIs, enriching existing employee and customer workflows.'
-      }
+      },
+      {
+        heading: 'Where Generative AI Helps an Organisation',
+        body: 'Generative AI is most useful where work is about producing, summarising or reviewing content.',
+        bullets: [
+          'Operations: drafting reports, contracts and business documents, and summarising large datasets into insight.',
+          'Customer service: chatbots and virtual assistants that answer enquiries around the clock.',
+          'Training and knowledge: training materials, role-specific manuals, FAQs and guides.',
+          'Customer insight: sentiment analysis and summaries of large volumes of survey feedback.',
+          'Strategic decisions: scenario simulation, forecasting, business plans and roadmaps.',
+          'Compliance and risk: screening legal and compliance documents for gaps, and spotting unusual patterns.',
+        ],
+      },
+      {
+        heading: 'Steps to Implement a Generative AI Strategy',
+        body: 'An AI strategy is the organisation-level plan for how AI will help reach business goals. Implementation follows a clear sequence.',
+        bullets: [
+          'Assess business needs and opportunities, starting from real pain points.',
+          'Choose the right tools and platforms.',
+          'Develop a phased implementation plan, with projects prioritised.',
+          'Set goals and metrics, link the AI vision to corporate strategy, and manage risk and ethics through governance.',
+          'Measure success and return on investment.',
+        ],
+      },
+      {
+        heading: 'The Benefits to Expect',
+        body: 'Done well, Generative AI increases efficiency and productivity, reduces cost and optimises resources, supports creativity and innovation, and improves the experience of customers and staff.',
+      },
     ],
     sectionsTh: [
       {
@@ -336,7 +363,34 @@ export const articles: Article[] = [
       {
         heading: 'กลยุทธ์การผสานระบบในเชิงรุก',
         body: 'การใช้งาน Generative AI ให้เกิดมูลค่าสูงสุด ไม่ใช่แค่การมีแอปแชทแยกต่างหาก แต่คือการนำฟังก์ชันประมวลผลของโมเดลไปเชื่อมต่อผ่าน API ของสถาปัตยกรรมระบบงานหลัก เพื่อปรับปรุงกระบวนการและเพิ่มความคล่องตัวให้กับผู้ปฏิบัติงาน'
-      }
+      },
+      {
+        heading: 'Generative AI ช่วยงานองค์กรได้ตรงไหน',
+        body: 'Generative AI มีประโยชน์ที่สุดกับงานที่ต้องสร้าง สรุป หรือตรวจทานเนื้อหา',
+        bullets: [
+          'งานปฏิบัติการ: ร่างรายงาน สัญญา และเอกสารธุรกิจ รวมถึงสรุปข้อมูลจำนวนมากให้เป็นข้อมูลเชิงลึก',
+          'บริการลูกค้า: Chatbot และผู้ช่วยเสมือนที่ตอบคำถามได้ตลอด 24 ชั่วโมง',
+          'การฝึกอบรมและองค์ความรู้: สื่อการเรียนรู้ คู่มือตามบทบาท คำถามที่พบบ่อย และแนวทางปฏิบัติ',
+          'ความเข้าใจลูกค้า: วิเคราะห์ความรู้สึก และสรุปผลแบบสำรวจจำนวนมาก',
+          'การตัดสินใจเชิงกลยุทธ์: จำลองสถานการณ์ พยากรณ์ จัดทำแผนธุรกิจและ Roadmap',
+          'การกำกับและความเสี่ยง: ตรวจเอกสารกฎหมายและการปฏิบัติตามข้อกำหนด และตรวจจับรูปแบบที่ผิดปกติ',
+        ],
+      },
+      {
+        heading: 'ขั้นตอนการนำกลยุทธ์ Generative AI ไปใช้',
+        body: 'AI Strategy คือแผนระดับองค์กรว่าจะใช้ AI เพื่อบรรลุเป้าหมายธุรกิจอย่างไร โดยมีลำดับขั้นที่ชัดเจน',
+        bullets: [
+          'ประเมินความต้องการและโอกาสทางธุรกิจ โดยเริ่มจาก Pain Point จริง',
+          'เลือกเครื่องมือและแพลตฟอร์มที่เหมาะสม',
+          'วางแผนการดำเนินงานเป็นระยะ และจัดลำดับความสำคัญของโครงการ',
+          'กำหนดเป้าหมายและตัวชี้วัด ผูกวิสัยทัศน์ AI กับกลยุทธ์องค์กร และจัดการความเสี่ยงและจริยธรรมผ่านการกำกับดูแล',
+          'วัดความสำเร็จและผลตอบแทนการลงทุน',
+        ],
+      },
+      {
+        heading: 'ประโยชน์ที่คาดหวังได้',
+        body: 'เมื่อทำอย่างถูกต้อง Generative AI ช่วยเพิ่มประสิทธิภาพและผลิตภาพ ลดต้นทุนและใช้ทรัพยากรได้คุ้มค่า ส่งเสริมความคิดสร้างสรรค์และนวัตกรรม และยกระดับประสบการณ์ของลูกค้าและบุคลากร',
+      },
     ],
     nextSlug: 'agentic-ai',
     nextTitle: { en: 'Agentic AI', th: 'ระบบตัวแทนอัจฉริยะ' },
@@ -409,7 +463,30 @@ export const articles: Article[] = [
       {
         heading: 'Fostering Strategic Trust',
         body: 'A robust governance posture isn\'t a roadblock to growth—it is an accelerator. Customers and institutional partners are more willing to exchange data with enterprises boasting highly transparent, secure AI structures.'
-      }
+      },
+      {
+        heading: 'Governance Is the Seatbelt, Not the Brake',
+        body: 'Governance is often seen as the department of no: a manual review that happens after the work is done and halts projects for weeks. In an AI-first organisation it works like a seatbelt. A seatbelt does not stop you driving; it gives you the safety to drive faster. When ethical guardrails are built into the AI process itself, systems can monitor for bias and errors in real time, and the organisation can say yes to scaling because safety moves at the same speed as innovation.',
+      },
+      {
+        heading: 'What AI Governance Covers',
+        body: 'AI Governance sets the rules and accountability for using AI safely and transparently. It runs in parallel with every stage of the journey, so that the use of AI stays trustworthy.',
+        bullets: [
+          'Data privacy policy: how data may be collected and used.',
+          'AI ethics principles: fairness and the values the systems must respect.',
+          'Model auditability: checking that models are correct and their decisions can be explained, rather than a black box.',
+          'An AI Governance Board that designs the guardrails rather than gatekeeping each project.',
+        ],
+      },
+      {
+        heading: 'Scaling Through the 3Cs',
+        body: 'In a large organisation the value of governance is that it makes AI scalable.',
+        bullets: [
+          'Compliance: the licence to operate as data laws keep changing.',
+          'Consistency: the same quality and values in every transaction.',
+          'Clarity: an audit trail that lets a proven process be copied to new units with confidence.',
+        ],
+      },
     ],
     sectionsTh: [
       {
@@ -424,7 +501,30 @@ export const articles: Article[] = [
       {
         heading: 'การสร้างความน่าเชื่อถือในเชิงกลยุทธ์',
         body: 'การกำกับดูแลที่รัดกุมไม่ใช่ตัวฉุดรั้งการเติบโต แต่คือแรงผลักดันความเชื่อมั่นของลูกค้าและพันธมิตรทางธุรกิจที่มีต่อองค์กร ทำให้เกิดการแลกเปลี่ยนคุณค่าข้อมูลได้ง่ายขึ้นภายใต้มาตรฐานสถาบันที่มีความโปร่งใสเป็นสากล'
-      }
+      },
+      {
+        heading: 'ธรรมาภิบาลคือเข็มขัดนิรภัย ไม่ใช่เบรก',
+        body: 'หลายองค์กรมองการกำกับดูแลเป็น “หน่วยงานที่คอยบอกว่าไม่” คือการตรวจทานด้วยคนหลังงานเสร็จ ซึ่งทำให้โครงการหยุดชะงักเป็นสัปดาห์ แต่ในองค์กรที่ใช้ AI เป็นหลัก การกำกับดูแลทำหน้าที่เหมือนเข็มขัดนิรภัย ที่ไม่ได้ห้ามไม่ให้ขับ แต่ทำให้ขับเร็วได้อย่างปลอดภัย เมื่อฝังหลักจริยธรรมไว้ในกระบวนการ AI ตั้งแต่ต้น ระบบจะตรวจจับอคติและข้อผิดพลาดได้แบบทันที และองค์กรก็กล้าขยายผล เพราะความปลอดภัยเดินไปด้วยความเร็วเดียวกับนวัตกรรม',
+      },
+      {
+        heading: 'AI Governance ครอบคลุมอะไรบ้าง',
+        body: 'AI Governance คือการกำหนด “กติกาและความรับผิดชอบ” ในการใช้ AI อย่างปลอดภัยและโปร่งใส ซึ่งต้องทำคู่ขนานกับทุกระยะของการเปลี่ยนผ่าน เพื่อให้การใช้ AI น่าเชื่อถือ',
+        bullets: [
+          'นโยบายการใช้ข้อมูล (Data Privacy)',
+          'หลักจริยธรรม AI (AI Ethics)',
+          'การตรวจสอบความถูกต้องของโมเดล (AI Auditability) ให้อธิบายการตัดสินใจได้ ไม่ใช่กล่องดำ',
+          'คณะกรรมการ AI Governance Board ที่ทำหน้าที่ออกแบบกรอบความปลอดภัย มากกว่าคอยอนุมัติทีละโครงการ',
+        ],
+      },
+      {
+        heading: 'ขยายผลได้ด้วยหลัก 3C',
+        body: 'ในองค์กรขนาดใหญ่ คุณค่าของการกำกับดูแลคือการทำให้ AI ขยายผลได้',
+        bullets: [
+          'Compliance: การปฏิบัติตามกฎหมายข้อมูลที่เปลี่ยนแปลงอยู่เสมอ',
+          'Consistency: คุณภาพและคุณค่าแบบเดียวกันในทุกการทำงาน',
+          'Clarity: มีร่องรอยการตรวจสอบ ทำให้นำกระบวนการที่พิสูจน์แล้วไปใช้กับหน่วยงานอื่นได้อย่างมั่นใจ',
+        ],
+      },
     ],
     nextSlug: 'ai-transformation',
     nextTitle: { en: 'AI Transformation', th: 'การเปลี่ยนผ่านด้วยปัญญาประดิษฐ์' },
@@ -453,7 +553,33 @@ export const articles: Article[] = [
       {
         heading: 'Cultural Shift',
         body: 'Technology is only half the equation. True transformation requires a cultural shift where human professionals learn to co-work seamlessly with intelligent digital assistants.'
-      }
+      },
+      {
+        heading: 'Two Stages: AI Adoption, then AI Transformation',
+        body: 'Most organisations pass through two stages on the way to becoming AI-driven. AI Adoption applies AI to parts of the work to raise efficiency and productivity without changing the organisation\'s structure or culture. AI Transformation shifts the axis of the organisation itself: AI becomes the core of strategy, from operations up to policy. The two are not alternatives but one continuous path: adopt first, then transform once people and systems are ready.',
+        bullets: [
+          'Scope: adoption touches parts of the work; transformation covers the whole organisation.',
+          'Goal: adoption raises efficiency and lowers cost; transformation creates innovation and strategic advantage.',
+          'Use of AI: adoption is tool-based; transformation is strategy-driven, with AI at the centre.',
+          'Culture: adoption changes some teams; transformation changes mindsets and how decisions are made.',
+          'Outcome: adoption automates parts of the work; transformation changes the service or business model.',
+        ],
+      },
+      {
+        heading: 'No Need to Rush, but Every Organisation Should Start',
+        body: 'Not every organisation has to reach AI Transformation immediately, but every organisation should prepare and lay the foundation to head there with direction. Transformation needs a culture open to change, data connected across the organisation, people with digital skills and AI literacy, and leaders with an AI-driven vision. Rushing without them makes AI projects fail: high investment with no real result, or staff who resist. Yet waiting is also a risk, because AI is becoming the new infrastructure of work, as the internet once did. Organisations that do not start learning work slower than competitors, decide with less data, and struggle to attract a new generation of talent.',
+      },
+      {
+        heading: 'Concurrent Transformation Instead of a Waterfall',
+        body: 'The traditional sequence runs awareness, then adoption for quick wins, then transformation later. Its weakness is that by the time transformation begins, the technology may already be out of date. Once the technology vision is clear and stable, transformation can start straight away on two tracks.',
+        bullets: [
+          'Track 1, Strategic Transformation: lay the long-term foundation, such as an AI Center of Excellence, a data platform and a talent strategy.',
+          'Track 2, Tactical Adoption: find quick wins that serve the larger goal.',
+          'Embedded adoption: every milestone of the transformation plan carries adoption initiatives that deliver short-term value, team learning and momentum.',
+          'Adaptive planning: agile governance with set decision points to review and adjust direction as technology changes.',
+          'Benefits: faster time-to-value, less risk of obsolete technology, and organisational learning that builds step by step.',
+        ],
+      },
     ],
     sectionsTh: [
       {
@@ -468,7 +594,33 @@ export const articles: Article[] = [
       {
         heading: 'การขับเคลื่อนทางวัฒนธรรมองค์กร',
         body: 'ความสำเร็จในการเปลี่ยนผ่านไม่ได้พึ่งพาเพียงเทคโนโลยีเท่านั้น แต่ต้องการการเปลี่ยนผ่านทางวัฒนธรรมที่ลึกซึ้งเพื่อให้บุคคลากรระดับปฏิบัติการสามารถจับคู่และทำงานร่วมกับผู้ช่วยอัจฉริยะในยุคดิจิทัลได้อย่างเกิดประสิทธิภาพสูงสุด'
-      }
+      },
+      {
+        heading: 'สองระดับของการนำ AI เข้ามาในองค์กร',
+        body: 'บนเส้นทางสู่การเป็นองค์กรที่ขับเคลื่อนด้วย AI องค์กรส่วนใหญ่จะผ่านสองช่วงหลัก ช่วงแรกคือ AI Adoption การประยุกต์ใช้ AI ในบางส่วนของงานเพื่อเพิ่มประสิทธิภาพและผลิตภาพ โดยยังไม่กระทบโครงสร้างหรือวัฒนธรรมองค์กร ช่วงที่สองคือ AI Transformation การ “เปลี่ยนแกน” ของการดำเนินงาน จากการใช้ AI ช่วยงานไปสู่การขับเคลื่อนองค์กรด้วย AI ตั้งแต่ระดับปฏิบัติการจนถึงระดับนโยบาย ทั้งสองไม่ใช่ทางเลือกที่ต้องเลือกอย่างใดอย่างหนึ่ง แต่เป็นเส้นทางต่อเนื่องกัน องค์กรต้อง Adopt ก่อน แล้วจึง Transform เมื่อบุคลากรและระบบพร้อม',
+        bullets: [
+          'ขอบเขต: Adoption เปลี่ยนเฉพาะบางส่วนของงาน ส่วน Transformation ครอบคลุมทั้งองค์กร',
+          'เป้าหมาย: Adoption เพิ่มประสิทธิภาพและลดต้นทุน ส่วน Transformation สร้างนวัตกรรมและความได้เปรียบเชิงกลยุทธ์',
+          'ลักษณะการใช้ AI: Adoption ใช้ AI เป็นเครื่องมือ ส่วน Transformation ใช้ AI เป็นแกนกลางของกลยุทธ์',
+          'วัฒนธรรมองค์กร: Adoption เปลี่ยนบ้างในระดับทีม ส่วน Transformation เปลี่ยนทั้งวิธีคิดและการตัดสินใจ',
+          'ผลลัพธ์: Adoption ทำให้งานบางส่วนอัตโนมัติขึ้น ส่วน Transformation เปลี่ยนรูปแบบการให้บริการหรือโมเดลธุรกิจ',
+        ],
+      },
+      {
+        heading: 'ไม่ต้องรีบ แต่ทุกองค์กรควรเริ่ม',
+        body: 'ไม่จำเป็นที่ทุกองค์กรต้องรีบไปถึงขั้น AI Transformation ทันที แต่ทุกองค์กรควรเตรียมพร้อมและวางรากฐานเพื่อมุ่งไปสู่จุดนั้นอย่างมีทิศทาง การไปถึงขั้นนี้ต้องอาศัยวัฒนธรรมองค์กรที่เปิดรับการเปลี่ยนแปลง ข้อมูลที่เชื่อมโยงกันทั่วองค์กร บุคลากรที่มีทักษะดิจิทัลและ AI literacy และผู้นำที่มีวิสัยทัศน์ หากยังไม่มีองค์ประกอบเหล่านี้ การเร่ง Transformation จะทำให้โครงการล้มเหลวได้ง่าย เช่น ลงทุนสูงแต่ไม่ได้ผลจริง หรือพนักงานต่อต้าน ในขณะเดียวกัน การรอก็มีความเสี่ยง เพราะ AI กำลังกลายเป็นโครงสร้างพื้นฐานใหม่ของการทำงานเหมือนอินเทอร์เน็ตในอดีต องค์กรที่ไม่เริ่มเรียนรู้จะใช้เวลาทำงานมากกว่าคู่แข่ง ตัดสินใจจากข้อมูลน้อยกว่า และดึงดูดคนรุ่นใหม่ได้ยากขึ้น',
+      },
+      {
+        heading: 'เปลี่ยนแบบคู่ขนาน แทนการทำทีละขั้น',
+        body: 'แนวทางแบบเดิมเดินทีละขั้น คือสร้างความเข้าใจ ทดลองใช้เพื่อหา Quick Wins แล้วจึงขยายผลไปทั้งองค์กรในภายหลัง ข้อจำกัดคือเมื่อถึงขั้น Transformation เทคโนโลยีอาจล้าสมัยไปแล้ว เมื่อวิสัยทัศน์ด้านเทคโนโลยีชัดเจนและมั่นคงแล้ว จึงควรเริ่ม Transformation ได้ทันทีด้วยสองแนวทางคู่ขนาน',
+        bullets: [
+          'Track 1 การเปลี่ยนแปลงเชิงกลยุทธ์: วางรากฐานระยะยาว เช่น AI Center of Excellence, Data Platform และกลยุทธ์ด้านบุคลากร',
+          'Track 2 การนำมาใช้เชิงยุทธวิธี: หา Quick Wins ที่สอดคล้องกับเป้าหมายใหญ่',
+          'ฝัง Adoption ไว้ในแผน: ทุก Milestone ของแผน Transformation มีโครงการที่สร้างผลลัพธ์ระยะสั้น การเรียนรู้ของทีม และแรงผลักดัน',
+          'วางแผนแบบปรับตัวได้: ใช้ Agile Governance และกำหนดจุดตัดสินใจเพื่อทบทวนทิศทางตามการเปลี่ยนแปลงของเทคโนโลยี',
+          'ประโยชน์: เห็นผลเร็วขึ้น ลดความเสี่ยงที่เทคโนโลยีจะล้าสมัยระหว่างทาง และองค์กรเรียนรู้ได้อย่างต่อเนื่อง',
+        ],
+      },
     ],
     nextSlug: 'ai/enterprise-ai',
     nextTitle: { en: 'Enterprise AI', th: 'ปัญญาประดิษฐ์ระดับองค์กร' },
@@ -497,7 +649,31 @@ export const articles: Article[] = [
       {
         heading: 'Unifying the Technical Landscape',
         body: 'Enterprise AI brings consistency. It replaces scattered, shadow IT AI experiments with a single enterprise-approved playground, lowering operational costs and keeping training data safe.'
-      }
+      },
+      {
+        heading: 'An AI-Driven Vision',
+        body: 'An AI-driven vision sees AI not as an operational tool but as a strategic enabler that changes how the organisation thinks, works and decides at every level. Many organisations tie technology too tightly to their vision, so it goes stale as technology changes. The better approach takes technology out of the vision statement and treats AI, digital, data and automation as the enablers that deliver it. That gives strategic flexibility: the organisation can adapt quickly without rewriting its vision each time technology moves.',
+        bullets: [
+          'View of AI: not a new technology to try, but part of business strategy.',
+          'Where projects start: not with IT or enthusiasts, but with a business pain point.',
+          'Decisions: not on experience or instinct alone, but on data and analytical models.',
+          'Investment in people: not tool training for a few, but data and AI literacy at every level.',
+        ],
+      },
+      {
+        heading: 'Building an AI-Driven Vision',
+        body: 'Four steps make the vision real.',
+        bullets: [
+          'Start from the core mission: how AI helps achieve it better than before.',
+          'Name the outcomes: for example less downtime, better service or deeper user insight.',
+          'Communicate to every level, so AI is not seen as the technical team\'s business only.',
+          'Set short- and long-term goals, so everyone knows where the organisation is heading.',
+        ],
+      },
+      {
+        heading: 'Enablement and Integration',
+        body: 'Two capabilities carry the vision into daily work. AI Enablement prepares the tools, team and infrastructure, such as an AI Center of Excellence, a central data lake, and shared MLOps or AI APIs for every unit. AI Integration makes AI part of real work rather than a separate system, connecting it with ERP, CRM or GIS and linking workflows through APIs or agentic AI. Integration is the key step before full transformation.',
+      },
     ],
     sectionsTh: [
       {
@@ -512,7 +688,31 @@ export const articles: Article[] = [
       {
         heading: 'การรวมแนวรบทางเทคโนโลยีให้เป็นหนึ่งเดียว',
         body: 'Enterprise AI ช่วยรวบตึงแผนการดำเนินงานของแผนกต่างๆ ทดแทนการใช้งานระบบย่อยแบบไร้ทิศทาง (Shadow IT) ด้วยระบบมาตรฐานที่เป็นหนึ่งเดียวขององค์กร ช่วยประหยัดงบค่าใช้จ่ายของเซิร์ฟเวอร์และรักษาข้อมูลวิจัยให้ปลอดภัยสูงสุด'
-      }
+      },
+      {
+        heading: 'วิสัยทัศน์ที่ขับเคลื่อนด้วย AI',
+        body: 'AI-Driven Vision คือวิสัยทัศน์ที่มองว่า AI ไม่ใช่แค่เครื่องมือช่วยงาน แต่เป็นพลังขับเคลื่อนหลักที่เปลี่ยนวิธีคิด วิธีทำงาน และการตัดสินใจในทุกระดับขององค์กร หลายองค์กรผูกเทคโนโลยีไว้กับวิสัยทัศน์มากเกินไป เมื่อเทคโนโลยีเปลี่ยนเร็ว วิสัยทัศน์ที่เขียนไว้ก็ไม่มั่นคง สิ่งที่ควรทำคือ “ยกเทคโนโลยีออกจากวิสัยทัศน์” แล้วมอง AI ข้อมูล และระบบอัตโนมัติเป็นกลไกขับเคลื่อน ไม่ใช่ปลายทาง แนวทางนี้ทำให้องค์กรปรับตัวได้รวดเร็ว โดยไม่ต้องทบทวนวิสัยทัศน์ทุกครั้งที่เทคโนโลยีเปลี่ยน',
+        bullets: [
+          'มุมมองต่อ AI: ไม่ใช่เทคโนโลยีใหม่ที่ควรลอง แต่เป็นส่วนหนึ่งของกลยุทธ์ธุรกิจ',
+          'จุดเริ่มต้นโครงการ: ไม่ได้เริ่มจากฝ่าย IT แต่เริ่มจาก Pain Point ของธุรกิจ',
+          'การตัดสินใจ: ไม่ได้อิงประสบการณ์หรือความรู้สึกอย่างเดียว แต่อิงข้อมูลและโมเดลวิเคราะห์',
+          'การลงทุนในคน: ไม่ได้ฝึกใช้เครื่องมือเพียงบางคน แต่พัฒนาความรู้ด้านข้อมูลและ AI ให้ทุกระดับ',
+        ],
+      },
+      {
+        heading: 'สร้าง AI-Driven Vision อย่างไร',
+        body: 'สี่ขั้นที่ทำให้วิสัยทัศน์เกิดขึ้นจริง',
+        bullets: [
+          'เริ่มจากพันธกิจหลักขององค์กร ว่า AI จะช่วยให้บรรลุพันธกิจได้ดีกว่าเดิมอย่างไร',
+          'ระบุผลลัพธ์ที่ต้องการให้ชัด เช่น ลด downtime เพิ่มคุณภาพบริการ หรือเข้าใจผู้ใช้มากขึ้น',
+          'สื่อสารให้ทุกระดับเข้าใจและเห็นคุณค่า ไม่ให้ AI เป็นเรื่องของฝ่ายเทคนิคเท่านั้น',
+          'ตั้งเป้าหมายระยะสั้นและระยะยาว เพื่อให้ทุกคนรู้ว่าองค์กรกำลังไปทางไหน',
+        ],
+      },
+      {
+        heading: 'ระบบสนับสนุนและการบูรณาการ',
+        body: 'มีสองขีดความสามารถที่พาวิสัยทัศน์ไปสู่งานจริง AI Enablement คือการเตรียมเครื่องมือ ทีมงาน และโครงสร้างพื้นฐาน เช่น AI Center of Excellence, Data Lake กลาง และระบบ MLOps หรือ AI API ที่ทุกหน่วยงานใช้ร่วมกัน ส่วน AI Integration คือการทำให้ AI เป็นส่วนหนึ่งของระบบงานจริง ไม่แยกอยู่เดี่ยว เช่น เชื่อมกับ ERP, CRM หรือ GIS และเชื่อม workflow ต่าง ๆ ด้วย API หรือ Agentic AI ซึ่งเป็นขั้นสำคัญก่อนเข้าสู่ AI Transformation เต็มรูปแบบ',
+      },
     ],
     nextSlug: 'ai-automation',
     nextTitle: { en: 'AI Automation', th: 'ระบบอัตโนมัติด้วยปัญญาประดิษฐ์' },
@@ -585,7 +785,27 @@ export const articles: Article[] = [
       {
         heading: 'Mitigating Professional Anxiety',
         body: 'A transparent strategy that frames AI as a cognitive assistant rather than human replacement reduces internal friction and creates a collaborative workspace where staff actively look for new processes to automate.'
-      }
+      },
+      {
+        heading: 'What Adoption Looks Like in Practice',
+        body: 'AI Adoption is the stage where an organisation brings AI into parts of its work. The aim is efficiency and productivity: faster work, lower cost and better accuracy in today\'s tasks, without yet changing the organisation\'s structure or culture.',
+        bullets: [
+          'Analysing customer data to predict behaviour.',
+          'Chatbots that answer common questions automatically.',
+          'Generative AI that drafts reports and summarises information.',
+          'Automating routine document work such as invoice handling.',
+        ],
+      },
+      {
+        heading: 'Check Readiness Before You Adopt',
+        body: 'AI Readiness assesses how prepared the organisation is to use AI seriously. It is the step before adoption begins, and it usually looks at four dimensions.',
+        bullets: [
+          'Data readiness: is there data the AI can actually use?',
+          'Technology readiness: is the IT infrastructure ready?',
+          'People readiness: do staff have enough skill and understanding?',
+          'Process readiness: can the way work is done support AI?',
+        ],
+      },
     ],
     sectionsTh: [
       {
@@ -600,7 +820,27 @@ export const articles: Article[] = [
       {
         heading: 'การลดความวิตกกังวลของบุคลากร',
         body: 'การสื่อสารที่ชัดเจนโปร่งใสว่า AI ถูกวางไว้เป็นเสมือน "ผู้ช่วยอัจฉริยะ" ที่ช่วยแบ่งเบาภาระงานจำเจ ไม่ใช่เครื่องมือมาทดแทนมนุษย์ จะช่วยลดแรงต้านเชิงทัศนคติ และนำไปสู่ความกระตือรือร้นในการมองหาหนทางเพิ่มขีดความสามารถใหม่ๆ'
-      }
+      },
+      {
+        heading: 'AI Adoption ในทางปฏิบัติ',
+        body: 'AI Adoption คือระยะที่องค์กรเริ่มนำ AI เข้ามาใช้ในบางส่วนของกระบวนการทำงาน จุดมุ่งหมายคือประสิทธิภาพและผลิตภาพ ได้แก่ เพิ่มความเร็ว ลดต้นทุน และยกระดับความแม่นยำในงานปัจจุบัน โดยยังไม่กระทบโครงสร้างหรือวัฒนธรรมขององค์กรโดยรวม',
+        bullets: [
+          'ใช้ AI วิเคราะห์ข้อมูลลูกค้าเพื่อคาดการณ์พฤติกรรม',
+          'ใช้ Chatbot ตอบคำถามอัตโนมัติ',
+          'ใช้ Generative AI เขียนรายงานหรือสรุปข้อมูล',
+          'ใช้ AI ช่วยจัดการงานเอกสารประจำ เช่น ใบแจ้งหนี้',
+        ],
+      },
+      {
+        heading: 'ประเมินความพร้อมก่อนเริ่มใช้',
+        body: 'AI Readiness คือการประเมินว่าองค์กร “พร้อมแค่ไหน” สำหรับการใช้ AI อย่างจริงจัง เป็นขั้นตอนเตรียมก่อนเริ่ม Adoption และมักพิจารณาใน 4 มิติหลัก',
+        bullets: [
+          'Data Readiness: มีข้อมูลที่พร้อมให้ AI ใช้หรือยัง',
+          'Technology Readiness: โครงสร้างพื้นฐาน IT พร้อมหรือไม่',
+          'People Readiness: บุคลากรมีทักษะและความเข้าใจเพียงพอหรือไม่',
+          'Process Readiness: กระบวนการทำงานรองรับ AI ได้หรือไม่',
+        ],
+      },
     ],
     nextSlug: 'ai-roi',
     nextTitle: { en: 'AI ROI', th: 'ผลตอบแทนการลงทุนปัญญาประดิษฐ์' },
@@ -630,7 +870,34 @@ export const articles: Article[] = [
       {
         heading: 'Strategic ROI Formulation',
         body: 'True ROI incorporates both short-term efficiency improvements and long-term capability building, recognizing that the foundation established today enables future autonomous products.'
-      }
+      },
+      {
+        heading: 'Measuring Progress with an AI Maturity Model',
+        body: 'Return on AI is easier to see when the organisation knows where it stands. An AI maturity assessment places it on five levels.',
+        bullets: [
+          'Initial: AI is discussed, but there is no systematic use, policy or dedicated team.',
+          'Experimenting: pilots in parts of the work, such as chatbots or data analytics.',
+          'Operationalizing: AI used in some core processes, such as load forecasting or automated customer replies.',
+          'Scaling: AI integrated with core systems such as ERP, GIS and CRM, with an AI Center of Excellence.',
+          'Transforming: decisions and operations are driven by data and AI as part of corporate strategy.',
+        ],
+      },
+      {
+        heading: 'Six Dimensions to Score',
+        body: 'Each unit scores itself from 1 to 5 on six dimensions, with evidence for each score. The average and the gaps between dimensions become the development plan and the roadmap towards transformation.',
+        bullets: [
+          'Strategy & Leadership: is there an AI vision in the corporate plan?',
+          'Data & Infrastructure: from fragmented data to a central data platform that supports MLOps.',
+          'People & Capability: from staff unfamiliar with AI to an internal AI academy.',
+          'Governance & Ethics: from no guidelines to a governance board, fairness policy and audit.',
+          'Use Cases & Integration: from team-level trials to AI built into core operations.',
+          'Culture & Change Management: from resistance to everyone using AI in daily work.',
+        ],
+      },
+      {
+        heading: 'Keep Measuring',
+        body: 'Define key performance indicators before a project starts, audit the processes regularly, and benchmark against industry standards, so that value is tracked rather than assumed.',
+      },
     ],
     sectionsTh: [
       {
@@ -645,7 +912,34 @@ export const articles: Article[] = [
       {
         heading: 'สูตรการคำนวณความคุ้มค่าเชิงกลยุทธ์',
         body: 'การมองผลตอบแทนการลงทุนอย่างเข้าใจ จะนับรวมทั้งส่วนของการทำงานแบบประหยัดระยะสั้นและการสร้างเสริมสินทรัพย์ความรู้ในระยะยาว เพราะการปูรากฐานระบบในวันนี้คือประตูผ่านไปสู่ผลิตภัณฑ์อัตโนมัติที่แข็งแกร่งในวันข้างหน้า'
-      }
+      },
+      {
+        heading: 'วัดความก้าวหน้าด้วย AI Maturity',
+        body: 'ผลตอบแทนจาก AI จะเห็นได้ชัดขึ้นเมื่อองค์กรรู้ว่าตัวเองอยู่ตรงไหน การประเมิน AI Maturity แบ่งความก้าวหน้าออกเป็น 5 ระดับ',
+        bullets: [
+          'Initial (เริ่มต้น): มีการพูดถึง AI แต่ยังไม่มีการใช้งานอย่างเป็นระบบ ไม่มีนโยบายหรือทีมเฉพาะ',
+          'Experimenting (ทดลองใช้): มีโครงการนำร่องในบางส่วนของงาน เช่น chatbot หรือ data analytics',
+          'Operationalizing (ใช้งานจริง): ใช้ AI ในกระบวนการหลักบางส่วน เช่น ระบบคาดการณ์โหลด หรือการตอบลูกค้าอัตโนมัติ',
+          'Scaling (ขยายผลทั่วองค์กร): บูรณาการ AI กับระบบหลัก เช่น ERP, GIS, CRM และมี AI Center of Excellence',
+          'Transforming (ขับเคลื่อนด้วย AI): การตัดสินใจและการดำเนินงานขับเคลื่อนด้วยข้อมูลและ AI เป็นส่วนหนึ่งของกลยุทธ์องค์กร',
+        ],
+      },
+      {
+        heading: 'หกมิติของการประเมิน',
+        body: 'ให้แต่ละหน่วยงานให้คะแนนตนเองระดับ 1–5 ในแต่ละมิติ พร้อมหลักฐานประกอบ แล้วนำค่าเฉลี่ยและช่องว่างระหว่างมิติมาวางแผนพัฒนาและ Roadmap สู่ AI Transformation',
+        bullets: [
+          'Strategy & Leadership: มีวิสัยทัศน์ AI อยู่ในแผนองค์กรหรือไม่',
+          'Data & Infrastructure: จากข้อมูลที่แยกส่วน สู่ Data Platform กลางที่รองรับ MLOps',
+          'People & Capability: จากบุคลากรที่ไม่รู้จัก AI สู่การมี AI Academy ภายใน',
+          'Governance & Ethics: จากไม่มีแนวทาง สู่คณะกรรมการกำกับดูแล นโยบายความเป็นธรรม และการตรวจสอบ',
+          'Use Cases & Integration: จากการทดลองระดับทีม สู่ AI ที่ผสานในระบบงานหลัก',
+          'Culture & Change Management: จากแรงต้าน สู่การที่ทุกคนใช้ AI ในงานประจำวัน',
+        ],
+      },
+      {
+        heading: 'วัดผลอย่างต่อเนื่อง',
+        body: 'กำหนดตัวชี้วัด (KPI) ก่อนเริ่มโครงการ ตรวจสอบกระบวนการอย่างสม่ำเสมอ และเทียบกับมาตรฐานของอุตสาหกรรม เพื่อให้มูลค่าที่ได้ถูกติดตามจริง ไม่ใช่แค่คาดเดา',
+      },
     ],
     nextSlug: 'digital-transformation/government',
     nextTitle: { en: 'Government Transformation', th: 'การเปลี่ยนผ่านภาครัฐ' },
@@ -1259,6 +1553,13 @@ const FIRST_PUBLISHED = '2026-07-10';
 const CONTENT_UPDATED: Record<string, string> = {
   'digital-transformation/scada': '2026-12-25', // duplicate Thai section removed from the English text
   'frameworks/5-dimension': '2026-12-25', // author's Thai name corrected
+  // Expanded from the author's guide "The Practical Guide to Building AI within Business Process".
+  'ai/ai-transformation': '2026-12-25',
+  'ai/ai-adoption': '2026-12-25',
+  'ai/ai-governance': '2026-12-25',
+  'ai/ai-roi': '2026-12-25',
+  'ai/generative-ai': '2026-12-25',
+  'ai/enterprise-ai': '2026-12-25',
 };
 
 export function articleDates(article: Article): { published: string; modified: string } {

@@ -8,7 +8,8 @@ import type { Language } from '@/i18n/dictionaries';
 
 type Text = Record<Language, string>;
 
-export type Credential = { degree: Text; institution?: Text; year?: string };
+/** year: graduation year, Gregorian for English and Buddhist era for Thai. */
+export type Credential = { degree: Text; institution?: Text; year?: Text };
 
 export type Transformation = {
   title: string;
@@ -57,9 +58,21 @@ export const architect = {
   } as Record<Language, string[]>,
 
   credentials: [
-    { degree: { en: 'Ph.D. in Communication Arts', th: 'ปริญญาเอก นิเทศศาสตร์' } },
-    { degree: { en: 'MBA in Marketing', th: 'บริหารธุรกิจมหาบัณฑิต สาขาการตลาด' } },
-    { degree: { en: 'B.B.A. in Computer & Finance', th: 'บริหารธุรกิจบัณฑิต สาขาคอมพิวเตอร์และการเงิน' } },
+    {
+      degree: { en: 'Ph.D. in Communication Arts', th: 'ปริญญาเอก นิเทศศาสตร์' },
+      institution: { en: 'Dhurakij Pundit University', th: 'มหาวิทยาลัยธุรกิจบัณฑิตย์' },
+      year: { en: '2019', th: '2562' },
+    },
+    {
+      degree: { en: 'MBA in International Marketing', th: 'บริหารธุรกิจมหาบัณฑิต สาขาการตลาดระหว่างประเทศ' },
+      institution: { en: 'Stamford International University', th: 'มหาวิทยาลัยนานาชาติแสตมฟอร์ด' },
+      year: { en: '2007', th: '2550' },
+    },
+    {
+      degree: { en: 'B.B.A. in Computer & Finance', th: 'บริหารธุรกิจบัณฑิต สาขาคอมพิวเตอร์และการเงิน' },
+      institution: { en: 'Dhurakij Pundit University', th: 'มหาวิทยาลัยธุรกิจบัณฑิตย์' },
+      year: { en: '1997', th: '2540' },
+    },
   ] as Credential[],
 
   transformations: [
