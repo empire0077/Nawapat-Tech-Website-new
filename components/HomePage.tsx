@@ -17,6 +17,7 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { KnowledgeExplorer } from '@/components/KnowledgeExplorer';
+import { AdvisoryContact } from "@/components/AdvisoryContact";
 import { articles, generatePersonSchema } from '@/lib/articles';
 
 export function HomePage() {
@@ -301,13 +302,7 @@ export function HomePage() {
           </FadeIn>
 
           <FadeIn delay={0.2}>
-            <a
-              href="mailto:nawapat@gmail.com"
-              className="inline-flex items-center justify-center px-10 py-5 bg-onyx text-white hover:bg-slate text-sm font-medium tracking-wider uppercase transition-all duration-300 shadow-sm hover:shadow-md"
-            >
-              <span>{t.advisory.cta}</span>
-              <ArrowRight className="w-4 h-4 ml-3" />
-            </a>
+            <AdvisoryContact />
           </FadeIn>
         </div>
       </section>
