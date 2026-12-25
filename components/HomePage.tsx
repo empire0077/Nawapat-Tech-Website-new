@@ -9,15 +9,27 @@ import {
   Cpu, 
   Layers, 
   Network, 
-  Database, 
-  TrendingUp, 
-  ShieldCheck, 
-  Sparkles 
+  TrendingUp 
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { KnowledgeExplorer } from '@/components/KnowledgeExplorer';
-import { AdvisoryContact } from "@/components/AdvisoryContact";
+import { AdvisoryContact, BUTTON_PRIMARY, BUTTON_SECONDARY } from "@/components/AdvisoryContact";
+import { BOOKING_URL } from "@/lib/contact";
+import { architect, type Transformation } from '@/lib/architect';
+import { Bot, ClipboardCheck, Gauge, Library, type LucideIcon } from 'lucide-react';
+
+/** Home-page showcase: the projects named in architect.showcase, in that order. */
+const showcaseProjects: Transformation[] = architect.showcase
+  .map((title) => architect.transformations.find((p) => p.title === title))
+  .filter((p): p is Transformation => Boolean(p));
+
+const showcaseIcons: Record<string, LucideIcon> = {
+  'AI Readiness Assessment Platform': Gauge,
+  'Competency 360 System': ClipboardCheck,
+  'RPA Center of Excellence': Bot,
+  'AI Prompt Management': Library,
+};
 import { articles, generatePersonSchema } from '@/lib/articles';
 
 export function HomePage() {
@@ -44,16 +56,15 @@ export function HomePage() {
       <section className="relative z-10 pt-24 pb-32 px-8 md:px-16 lg:px-24 max-w-screen-2xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-8">
-            <FadeIn>
-              <div className="inline-flex items-center space-x-2 px-3 py-1 bg-slate-50 border border-gray-100 rounded-full text-xs font-mono tracking-widest text-slate uppercase">
-                <Sparkles className="w-3.5 h-3.5 text-onyx animate-pulse" />
-                <span>Enterprise Architecture Evolution</span>
-              </div>
-            </FadeIn>
             <FadeIn delay={0.1}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] text-onyx">
-                {t.hero.headlineP1}
-                <span className="block mt-2 text-slate-400 font-light font-sans">
+              <h1 className={`text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.15] text-onyx ${lang === 'en' ? 'tracking-tight' : ''}`}>
+                {/* Keep each phrase whole so Thai never breaks mid-word; '|' allows a break with no space. */}
+                {t.hero.headlineP1.split(/( |\|)/).map((part, i) =>
+                  part === ' ' ? ' ' : part === '|' ? <wbr key={i} /> : (
+                    <span key={i} className="whitespace-nowrap">{part}</span>
+                  )
+                )}
+                <span className="block mt-2 text-slate font-light font-sans">
                   {t.hero.headlineP2}
                 </span>
                 {t.hero.headlineHighlight && (
@@ -69,18 +80,14 @@ export function HomePage() {
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  href="#advisory"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-onyx text-white hover:bg-slate text-sm font-medium tracking-wider uppercase transition-all duration-300 shadow-sm hover:shadow-md"
-                >
-                  <span>{t.hero.cta}</span>
-                  <ArrowRight className="w-4 h-4 ml-3" />
-                </Link>
-                <Link
-                  href={href("/architect")}
-                  className="inline-flex items-center justify-center px-8 py-4 border border-gray-200 hover:border-onyx text-onyx hover:bg-slate-50 text-sm font-medium tracking-wider uppercase transition-all duration-300"
-                >
+              <div className="flex flex-col sm:flex-row gap-3">
+                {BOOKING_URL && (
+                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={BUTTON_PRIMARY}>
+                    <span>{t.advisory.book}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                )}
+                <Link href={href("/architect")} className={BUTTON_SECONDARY}>
                   {lang === 'th' ? 'รู้จักสถาปนิก' : 'Meet the Architect'}
                 </Link>
               </div>
@@ -88,16 +95,7 @@ export function HomePage() {
           </div>
           <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
             <FadeIn delay={0.4} direction="left" className="w-full max-w-md">
-              <div className="relative w-full aspect-[4/5] bg-slate-50 rounded-lg border border-gray-100 shadow-sm overflow-hidden flex flex-col justify-center relative group">
-                <div className="absolute inset-0 opacity-[0.03] blueprint-grid" />
-                {/* Visual architectural blueprint lines */}
-                <div className="absolute top-1/4 left-0 right-0 h-px bg-gray-200/50" />
-                <div className="absolute top-2/4 left-0 right-0 h-px bg-gray-200/50" />
-                <div className="absolute top-3/4 left-0 right-0 h-px bg-gray-200/50" />
-                <div className="absolute left-1/4 top-0 bottom-0 w-px bg-gray-200/50" />
-                <div className="absolute left-2/4 top-0 bottom-0 w-px bg-gray-200/50" />
-                <div className="absolute left-3/4 top-0 bottom-0 w-px bg-gray-200/50" />
-                
+              <div className="relative w-full aspect-[4/5] bg-slate-50 rounded-lg border border-gray-100 shadow-sm overflow-hidden">
                 {/* Portrait Image of the architect */}
                 <Image 
                   src="/Em11.jpg" 
@@ -108,21 +106,6 @@ export function HomePage() {
                   referrerPolicy="no-referrer"
                 />
 
-                <div className="p-12 space-y-6 z-10 relative">
-                  <div className="w-12 h-12 flex items-center justify-center border border-gray-100 bg-white shadow-sm rounded-full">
-                    <Cpu className="w-5 h-5 text-onyx animate-pulse" />
-                  </div>
-                  <h3 className="text-xl font-medium tracking-tight text-onyx font-sans">
-                    {lang === 'th' ? 'สถาปัตยกรรมระดับองค์กรเชิงรับรู้' : 'Cognitive Enterprise Design'}
-                  </h3>
-                  <p className="text-sm text-slate leading-relaxed font-light">
-                    {t.hero.imagePlaceholder}
-                  </p>
-                  <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-mono text-slate tracking-widest">
-                    <span>SYS_ACTIVE: TRUE</span>
-                    <span>ENG_VER: 3.5</span>
-                  </div>
-                </div>
               </div>
             </FadeIn>
           </div>
@@ -134,11 +117,8 @@ export function HomePage() {
         <div className="max-w-screen-2xl mx-auto">
           <Parallax offset={15}>
             <FadeIn className="max-w-3xl">
-              <span className="text-xs font-mono uppercase tracking-widest text-slate block mb-3">
-                {t.paradigm.title}
-              </span>
-              <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-onyx mb-16">
-                {t.paradigm.titleSub}
+              <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium text-onyx mb-16 ${lang === 'en' ? 'tracking-tight' : ''} [text-wrap:balance]`}>
+                {t.paradigm.title} {t.paradigm.titleSub}
               </h2>
             </FadeIn>
           </Parallax>
@@ -215,63 +195,50 @@ export function HomePage() {
         <div className="max-w-screen-2xl mx-auto">
           <Parallax offset={15}>
             <FadeIn className="max-w-3xl mb-16">
-              <span className="text-xs font-mono uppercase tracking-widest text-slate block mb-3">
-                Applied Innovations
-              </span>
-              <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-onyx">
+              <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium text-onyx ${lang === 'en' ? 'tracking-tight' : ''}`}>
                 {t.showcase.title}
               </h2>
             </FadeIn>
           </Parallax>
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-            {/* Showcase 1 */}
-            <FadeIn delay={0.1} className="h-full">
-              <div className="h-full bg-white p-10 md:p-12 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                <div className="space-y-6">
-                  <div className="w-10 h-10 flex items-center justify-center border border-gray-100 bg-slate-50">
-                    <Database className="w-4 h-4 text-slate" />
+            {showcaseProjects.map((item, i) => {
+              const Icon = showcaseIcons[item.title] ?? Layers;
+              const live = item.status !== 'development';
+              return (
+                <FadeIn key={item.title} delay={0.1 + i * 0.05} className="h-full">
+                  <div className="h-full bg-white p-10 md:p-12 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                    <div className="space-y-6">
+                      <div className="w-10 h-10 flex items-center justify-center border border-gray-100 bg-slate-50">
+                        <Icon className="w-4 h-4 text-slate" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-medium text-onyx tracking-tight">{item.title}</h3>
+                        <p className="mt-1 text-sm text-slate">{item.plain[lang]}</p>
+                      </div>
+                      <p className="text-slate text-sm leading-relaxed font-light">{item.scope[lang]}</p>
+                    </div>
+                    <div className="pt-8 mt-8 border-t border-gray-100 flex items-end justify-between gap-6">
+                      <div>
+                        <p className="text-2xl font-medium text-navy tabular-nums">{item.result[lang]}</p>
+                        {item.resultNote && (
+                          <p className="mt-1 text-xs text-slate">{item.resultNote[lang].split(' · ')[0]}</p>
+                        )}
+                      </div>
+                      <span className={`shrink-0 text-xs font-mono uppercase tracking-wider ${live ? 'text-emerald-600 font-semibold' : 'text-slate'}`}>
+                        {live ? t.showcase.deployed : t.showcase.inDevelopment}
+                      </span>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-medium text-onyx tracking-tight">
-                    {t.showcase.s1Title}
-                  </h3>
-                  <p className="text-slate text-sm leading-relaxed font-light">
-                    {t.showcase.s1Desc}
-                  </p>
-                </div>
-                <div className="pt-8 mt-8 border-t border-gray-100 flex items-center justify-between text-xs font-mono text-slate">
-                  <span>TELEMETRY SCALING</span>
-                  <span className="text-emerald-600 font-semibold">DEPLOYED</span>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* Showcase 2 */}
-            <FadeIn delay={0.2} className="h-full">
-              <div className="h-full bg-white p-10 md:p-12 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                <div className="space-y-6">
-                  <div className="w-10 h-10 flex items-center justify-center border border-gray-100 bg-slate-50">
-                    <Network className="w-4 h-4 text-slate" />
-                  </div>
-                  <h3 className="text-xl font-medium text-onyx tracking-tight">
-                    {t.showcase.s2Title}
-                  </h3>
-                  <p className="text-slate text-sm leading-relaxed font-light">
-                    {t.showcase.s2Desc}
-                  </p>
-                </div>
-                <div className="pt-8 mt-8 border-t border-gray-100 flex items-center justify-between text-xs font-mono text-slate">
-                  <span>SELF-HEALING SEMANTICS</span>
-                  <span className="text-emerald-600 font-semibold">DEPLOYED</span>
-                </div>
-              </div>
-            </FadeIn>
+                </FadeIn>
+              );
+            })}
           </div>
 
           <FadeIn delay={0.3} className="mt-12 text-center">
             <Link
               href="#advisory"
-              className="inline-flex items-center text-xs uppercase tracking-widest font-mono text-onyx hover:text-slate border-b border-onyx pb-1 transition-all duration-300"
+              className="inline-flex items-center text-sm font-medium text-onyx hover:text-navy underline underline-offset-4 decoration-gray-300 hover:decoration-navy transition-colors"
             >
               <span>{t.showcase.cta}</span>
               <ArrowRight className="w-3.5 h-3.5 ml-2 inline" />
@@ -285,10 +252,7 @@ export function HomePage() {
         <div className="absolute inset-0 pointer-events-none opacity-[0.01] blueprint-grid z-0" />
         <div className="max-w-4xl mx-auto text-center space-y-12 relative z-10">
           <FadeIn>
-            <div className="w-16 h-16 mx-auto flex items-center justify-center border border-gray-100 bg-slate-50 rounded-full mb-8">
-              <ShieldCheck className="w-6 h-6 text-onyx" />
-            </div>
-            <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-onyx max-w-2xl mx-auto leading-tight">
+            <h2 className={`text-3xl md:text-[2.5rem] font-medium text-onyx max-w-2xl mx-auto leading-tight ${lang === 'en' ? 'tracking-tight' : ''} [text-wrap:balance]`}>
               {t.advisory.title}
             </h2>
           </FadeIn>
