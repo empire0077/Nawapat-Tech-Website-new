@@ -8,7 +8,7 @@ import { ArrowRight, CalendarDays, Mail } from 'lucide-react';
 import { FadeIn } from '@/components/FadeIn';
 import { AdvisoryContact } from '@/components/AdvisoryContact';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { architect, architectText } from '@/lib/architect';
+import { architect, architectText, projectId } from '@/lib/architect';
 import { BOOKING_URL, mailtoLink } from '@/lib/contact';
 
 
@@ -108,7 +108,7 @@ export function ArchitectPage() {
       </section>
 
       {/* TRANSFORMATIONS: a schedule of programmes and outcomes */}
-      <section className={`${SECTION_Y} ${SECTION_X} bg-slate-50 border-y border-gray-200`}>
+      <section id="transformations" className={`scroll-mt-20 ${SECTION_Y} ${SECTION_X} bg-slate-50 border-y border-gray-200`}>
         <div className="max-w-screen-2xl mx-auto">
           <FadeIn className="max-w-2xl">
             <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium ${tight}`}>{copy.transformations}</h2>
@@ -123,7 +123,7 @@ export function ArchitectPage() {
             </div>
             <ol>
               {architect.transformations.map((item) => (
-                <li key={item.title} className="grid md:grid-cols-12 gap-3 md:gap-8 py-8 border-t border-gray-300">
+                <li key={item.title} id={projectId(item.title)} className="grid md:grid-cols-12 gap-3 md:gap-8 py-8 border-t border-gray-300 scroll-mt-28">
                   <div className="md:col-span-4">
                     <h3 className="text-xl font-medium tracking-tight">{item.title}</h3>
                     <p className="mt-1 text-sm text-slate">{item.plain[lang]}</p>
