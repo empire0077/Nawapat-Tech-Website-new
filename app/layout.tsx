@@ -34,6 +34,8 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   icons: { apple: '/apple-touch-icon.png' },
+  // Google Search Console ownership (URL-prefix property https://nawapat.tech/).
+  verification: { google: 'rvFi5sA03sY_5U_x1O7cM26Aylmz4Qgc3nVOcC_1u0A' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
