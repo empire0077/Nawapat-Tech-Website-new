@@ -1,0 +1,131 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Script from 'next/script';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { BOOKING_URL } from '@/lib/contact';
+import { GA_ID, GA_HOSTS, CONSENT_KEY, OPEN_CONSENT_EVENT } from '@/lib/analytics';
+
+type Consent = 'granted' | 'denied' | null;
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
+const copy = {
+  en: {
+    text: 'This site uses Google Analytics cookies to understand how visitors use it. Nothing is collected unless you accept.',
+    accept: 'Accept',
+    decline: 'Decline',
+    label: 'Cookie consent',
+  },
+  th: {
+    text: 'เว็บไซต์นี้ใช้คุกกี้ของ Google Analytics เพื่อดูว่าผู้เข้าชมใช้งานเว็บอย่างไร จะไม่มีการเก็บข้อมูลจนกว่าคุณจะกดยอมรับ',
+    accept: 'ยอมรับ',
+    decline: 'ไม่ยอมรับ',
+    label: 'การยินยอมใช้คุกกี้',
+  },
+};
+
+/** Remove GA's first-party cookies after a visitor withdraws consent. */
+function clearGaCookies() {
+  const host = window.location.hostname;
+  for (const c of document.cookie.split(';')) {
+    const name = c.split('=')[0].trim();
+    if (!name.startsWith('_ga')) continue;
+    for (const domain of ['', host, `.${host.replace(/^www\./, '')}`]) {
+      document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+    }
+  }
+}
+
+/**
+ * Consent banner plus Google Analytics 4. GA's script is only added after the visitor
+ * accepts, and only on the production domain. Clicks on "Book a call" and email links
+ * are sent as the GA events book_call and email_click.
+ */
+export function ConsentAnalytics() {
+  const { lang } = useLanguage();
+  const t = copy[lang];
+  const [consent, setConsent] = useState<Consent>(null);
+  const [open, setOpen] = useState(false);
+  const [onProd, setOnProd] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem(CONSENT_KEY) as Consent;
+    setConsent(saved);
+    setOpen(saved === null);
+    setOnProd(GA_HOSTS.includes(window.location.hostname));
+    const reopen = () => setOpen(true);
+    window.addEventListener(OPEN_CONSENT_EVENT, reopen);
+    return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+  }, []);
+
+  // Send contact clicks as events while GA is active.
+  useEffect(() => {
+    if (consent !== 'granted') return;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest('a');
+      const href = a?.getAttribute('href') ?? '';
+      if (!window.gtag) return;
+      if (BOOKING_URL && href.startsWith(BOOKING_URL)) window.gtag('event', 'book_call', { link_url: href });
+      else if (href.startsWith('mailto:')) window.gtag('event', 'email_click');
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, [consent]);
+
+  const choose = (value: 'granted' | 'denied') => {
+    localStorage.setItem(CONSENT_KEY, value);
+    if (value === 'denied' && consent === 'granted') {
+      (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true;
+      clearGaCookies();
+    }
+    setConsent(value);
+    setOpen(false);
+  };
+
+  return (
+    <>
+      {consent === 'granted' && onProd && (
+        <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          <Script id="ga-init" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');`}
+          </Script>
+        </>
+      )}
+
+      {open && (
+        <div
+          role="region"
+          aria-label={t.label}
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 backdrop-blur px-6 md:px-16 lg:px-24 py-4"
+        >
+          <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+            <p className={`flex-1 text-sm text-onyx/90 ${lang === 'th' ? 'leading-[1.7]' : 'leading-relaxed'}`}>{t.text}</p>
+            <div className="flex gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => choose('denied')}
+                className="px-5 py-2.5 text-sm font-medium border border-onyx/25 text-onyx hover:border-onyx transition-colors"
+              >
+                {t.decline}
+              </button>
+              <button
+                type="button"
+                onClick={() => choose('granted')}
+                className="px-5 py-2.5 text-sm font-medium bg-onyx text-white hover:bg-navy transition-colors"
+              >
+                {t.accept}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

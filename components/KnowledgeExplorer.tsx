@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { articles } from '@/lib/articles';
-import { Layers, Cpu, Globe, Sliders } from 'lucide-react';
+import { Layers, Cpu, Globe, Sliders, ArrowRight } from 'lucide-react';
 import { SECTION_X, SECTION_Y, CONTAINER } from '@/lib/layout';
 
 export function KnowledgeExplorer() {
@@ -103,13 +103,18 @@ export function KnowledgeExplorer() {
           {categories.map((cat) => {
             const CatIcon = cat.icon;
             const catArticles = getCategoryArticles(cat.id);
+            const first = catArticles[0];
             return (
               <div key={cat.id} className="border border-gray-200 bg-slate-50/50 p-8 sm:p-10 flex flex-col justify-between">
                 <div className="space-y-6">
                   <CatIcon className="w-5 h-5 text-navy" aria-hidden="true" />
                   <div className="space-y-2">
                     <h3 className={`text-lg sm:text-xl font-medium text-onyx ${th ? '' : 'tracking-tight'}`}>
-                      {th ? cat.titleTh : cat.titleEn}
+                      {first ? (
+                        <Link href={href(`/${cat.id}/${first.slug}`)} className="hover:text-navy transition-colors">
+                          {th ? cat.titleTh : cat.titleEn}
+                        </Link>
+                      ) : (th ? cat.titleTh : cat.titleEn)}
                     </h3>
                     <p className={`text-slate text-sm sm:text-base font-light ${th ? 'leading-[1.75]' : 'leading-relaxed'}`}>
                       {th ? cat.descTh : cat.descEn}
@@ -128,9 +133,15 @@ export function KnowledgeExplorer() {
                     ))}
                   </ul>
                 </div>
-                <p className="pt-6 mt-8 border-t border-gray-200 text-sm text-slate tabular-nums">
-                  {th ? `${catArticles.length} บทความ` : `${catArticles.length} articles`}
-                </p>
+                <div className="pt-6 mt-8 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3 text-sm">
+                  <span className="text-slate tabular-nums">{th ? `${catArticles.length} บทความ` : `${catArticles.length} articles`}</span>
+                  {first && (
+                    <Link href={href(`/${cat.id}/${first.slug}`)} className="inline-flex items-center gap-2 font-medium text-onyx hover:text-navy underline underline-offset-4 decoration-gray-300 hover:decoration-navy transition-colors">
+                      {th ? 'เริ่มอ่านบทความแรก' : 'Start with the first article'}
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
               </div>
             );
           })}

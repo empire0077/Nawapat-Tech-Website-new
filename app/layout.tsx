@@ -6,6 +6,7 @@ import { SITE_URL } from "@/i18n/locale";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
+import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Navbar />
             {children}
             <Footer />
+            <ConsentAnalytics />
           </LanguageProvider>
         </MotionProvider>
         <Analytics />

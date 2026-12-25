@@ -1,3 +1,4 @@
+import { architect } from '@/lib/architect';
 export interface ArticleSection {
   heading: string;
   body: string;
@@ -1300,8 +1301,9 @@ export function generatePersonSchema(absoluteArticlesList: { title: string; url:
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": basePersonId,
-    "name": "Nawapat Thamchob",
-    "jobTitle": "Enterprise Architect & AI Strategist",
+    "name": architect.name.en,
+    "alternateName": architect.name.th,
+    "jobTitle": architect.role.en,
     "url": "https://nawapat.tech",
     "sameAs": [
       "https://nawapat.tech/architect"

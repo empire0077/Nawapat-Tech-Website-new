@@ -16,7 +16,7 @@ import Image from 'next/image';
 import { KnowledgeExplorer } from '@/components/KnowledgeExplorer';
 import { AdvisoryContact, BUTTON_PRIMARY, BUTTON_SECONDARY } from "@/components/AdvisoryContact";
 import { BOOKING_URL } from "@/lib/contact";
-import { architect, type Transformation } from '@/lib/architect';
+import { architect, projectId, type Transformation } from '@/lib/architect';
 
 /** Home-page showcase: the projects named in architect.showcase, in that order. */
 const showcaseProjects: Transformation[] = architect.showcase
@@ -49,7 +49,7 @@ export function HomePage() {
       <div className="absolute inset-0 pointer-events-none opacity-[0.02] blueprint-grid z-0" />
 
       {/* SECTION 1: HERO */}
-      <section className={`relative z-10 pt-16 md:pt-24 pb-20 md:pb-32 ${SECTION_X} ${CONTAINER}`}>
+      <section className={`relative pt-16 md:pt-24 pb-20 md:pb-32 ${SECTION_X} ${CONTAINER}`}>
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-8">
             <FadeIn delay={0.1}>
@@ -64,7 +64,7 @@ export function HomePage() {
                   {t.hero.headlineP2}
                 </span>
                 {t.hero.headlineHighlight && (
-                  <span className="block mt-2 text-onyx underline decoration-1 underline-offset-8">
+                  <span className="block mt-2 text-navy">
                     {t.hero.headlineHighlight}
                   </span>
                 )}
@@ -90,20 +90,22 @@ export function HomePage() {
             </FadeIn>
           </div>
           <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
-            <FadeIn delay={0.4} direction="left" className="w-full max-w-md">
-              <div className="relative w-full aspect-[4/5] bg-slate-50 rounded-lg border border-gray-100 shadow-sm overflow-hidden">
-                {/* Portrait Image of the architect */}
-                <Image 
-                  src="/Em11.jpg" 
-                  alt="Dr. Nawapat Thamchob" 
-                  fill
+            <div className="w-full max-w-md">
+              {/* Same treatment as the architect page: the sketch blends into the grid, its base fades out.
+                  No animated wrapper here: a transform would isolate the blend and show a white box. */}
+              <div className="relative w-[260px] sm:w-[320px] lg:w-full mx-auto lg:mr-0">
+                <Image
+                  src="/Em11.jpg"
+                  alt={architect.name[lang]}
+                  width={900}
+                  height={1350}
                   priority
-                  className="object-cover rounded-lg z-20" 
-                  referrerPolicy="no-referrer"
+                  sizes="(min-width: 1024px) 448px, 320px"
+                  className="w-full h-auto mix-blend-multiply"
                 />
-
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-b from-transparent to-white" />
               </div>
-            </FadeIn>
+            </div>
           </div>
         </div>
       </section>
@@ -181,12 +183,15 @@ export function HomePage() {
               const live = item.status !== 'development';
               return (
                 <FadeIn key={item.title} delay={0.1 + i * 0.05} className="h-full">
-                  <article className="h-full bg-white p-8 md:p-12 border border-gray-200 flex flex-col justify-between">
+                  <Link
+                    href={href(`/architect#${projectId(item.title)}`)}
+                    className="group h-full bg-white p-8 md:p-12 border border-gray-200 hover:border-onyx transition-colors flex flex-col justify-between"
+                  >
                     <div>
                       <p className={`text-sm ${live ? 'text-navy font-medium' : 'text-slate'}`}>
                         {live ? t.showcase.deployed : t.showcase.inDevelopment}
                       </p>
-                      <h3 className="mt-3 text-xl md:text-2xl font-medium text-onyx tracking-tight">{item.title}</h3>
+                      <h3 className="mt-3 text-xl md:text-2xl font-medium text-onyx tracking-tight group-hover:text-navy transition-colors">{item.title}</h3>
                       <p className="mt-1 text-sm text-slate">{item.plain[lang]}</p>
                       <p className={`mt-6 text-slate text-base font-light ${body}`}>{item.scope[lang]}</p>
                     </div>
@@ -196,7 +201,7 @@ export function HomePage() {
                         <p className="mt-1 text-sm text-slate">{item.resultNote[lang].split(' · ')[0]}</p>
                       )}
                     </div>
-                  </article>
+                  </Link>
                 </FadeIn>
               );
             })}

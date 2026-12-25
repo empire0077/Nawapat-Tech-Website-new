@@ -36,6 +36,11 @@ export type Publication = {
   href?: string;
 };
 
+/** URL anchor for a programme row on /architect, e.g. 'rpa-center-of-excellence'. */
+export function projectId(title: string): string {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 export const architect = {
   name: { en: 'Dr. Nawapat Thamchob', th: 'ดร. นวภัทร์ ธรรมชอบ' } as Text,
   role: {
