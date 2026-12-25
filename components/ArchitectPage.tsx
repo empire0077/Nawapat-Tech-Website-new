@@ -80,12 +80,13 @@ export function ArchitectPage() {
               {architect.credentials.map((c) => (
                 <dd key={c.degree.en} className="text-base text-onyx">
                   {c.degree[lang]}
-                  {(c.institution || c.year) && (
-                    <span className="text-slate">
+                  {/* Each part stays whole: Thai institution names must not break mid-word. */}
+                  {[c.institution?.[lang], c.year?.[lang]].filter(Boolean).map((part) => (
+                    <span key={part} className="text-slate">
                       {' · '}
-                      {[c.institution?.[lang], c.year].filter(Boolean).join(' · ')}
+                      <span className="whitespace-nowrap">{part}</span>
                     </span>
-                  )}
+                  ))}
                 </dd>
               ))}
             </dl>

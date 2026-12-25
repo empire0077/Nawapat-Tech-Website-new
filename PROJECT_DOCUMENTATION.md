@@ -250,7 +250,7 @@
 
 ### 4.3 หน้าประวัติสถาปนิก (`/architect`, ไฟล์ `app/architect/page.tsx`)
 ประกอบด้วย 4 Sections หลัก:
-1. **Executive Hero:** ชื่อ `Dr. Nawapat Thamchob`, ตำแหน่ง `Senior Enterprise Architect & AI Strategist`, คำคมวิสัยทัศน์ภาษาไทย, วุฒิการศึกษา 3 ใบ (`Ph.D. in Communication Arts`, `MBA in Marketing`, `B.B.A. in Computer & Finance`) และกรอบภาพ Portrait พร้อม `<DataNodes />`
+1. **Executive Hero:** ชื่อ `Dr. Nawapat Thamchob`, ตำแหน่ง `Senior Enterprise Architect & AI Strategist`, คำคมวิสัยทัศน์ภาษาไทย, วุฒิการศึกษา 3 ใบ (`Ph.D. in Communication Arts`, `MBA in International Marketing`, `B.B.A. in Computer & Finance`) และกรอบภาพ Portrait พร้อม `<DataNodes />`
 2. **Enterprise Transformations (Grid 2x2):**
    - *RPA Center of Excellence* (กว่า 20 ระบบ, ลดภาระงานกว่า 300 ชม./ปี)
    - *AI Prompt Management* (คลัง Prompt ส่วนกลางระดับองค์กร)

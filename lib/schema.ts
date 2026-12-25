@@ -43,7 +43,11 @@ function person(lang: Language) {
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'degree',
       name: c.degree[lang],
+      ...(c.institution ? { recognizedBy: { '@type': 'CollegeOrUniversity', name: c.institution[lang] } } : {}),
     })),
+    alumniOf: [...new Set(architect.credentials.flatMap((c) => (c.institution ? [c.institution[lang]] : [])))].map(
+      (name) => ({ '@type': 'CollegeOrUniversity', name }),
+    ),
   };
 }
 
