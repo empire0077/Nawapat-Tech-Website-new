@@ -56,7 +56,7 @@ export const privacy: Record<Language, PrivacyText> = {
         heading: 'How long data is kept',
         items: [
           'Emails: as long as needed to answer you and carry out any work agreed, then deleted when no longer needed or when you ask.',
-          'Google Analytics: user-level and event-level data is kept for 2 months, the shortest period Google Analytics allows, then deleted by Google. Totals in standard reports (such as page views per day) are not tied to individual visitors.',
+          'Google Analytics: user-level and event-level data is kept for 14 months, then deleted by Google. Totals in standard reports (such as page views per day) are not tied to individual visitors.',
           'Cookie-free statistics: as aggregated figures under Vercel’s retention rules.',
         ],
       },
@@ -130,7 +130,7 @@ export const privacy: Record<Language, PrivacyText> = {
         heading: 'ระยะเวลาการเก็บข้อมูล',
         items: [
           'อีเมล: เก็บเท่าที่จำเป็นเพื่อตอบกลับและดำเนินงานที่ตกลงกัน แล้วลบเมื่อไม่จำเป็นหรือเมื่อคุณขอ',
-          'Google Analytics: ข้อมูลระดับผู้ใช้และระดับเหตุการณ์เก็บไว้ 2 เดือน ซึ่งเป็นระยะสั้นที่สุดที่ Google Analytics ให้ตั้งได้ หลังจากนั้น Google จะลบข้อมูล ส่วนยอดรวมในรายงานมาตรฐาน (เช่น จำนวนการเปิดหน้าต่อวัน) ไม่ผูกกับผู้เข้าชมรายบุคคล',
+          'Google Analytics: ข้อมูลระดับผู้ใช้และระดับเหตุการณ์เก็บไว้ 14 เดือน หลังจากนั้น Google จะลบข้อมูล ส่วนยอดรวมในรายงานมาตรฐาน (เช่น จำนวนการเปิดหน้าต่อวัน) ไม่ผูกกับผู้เข้าชมรายบุคคล',
           'สถิติแบบไม่ใช้คุกกี้: เก็บเป็นตัวเลขรวมตามเงื่อนไขของ Vercel',
         ],
       },
