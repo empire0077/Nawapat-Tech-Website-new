@@ -21,7 +21,7 @@ export function ArchitectPage() {
   const body = lang === 'th' ? 'leading-[1.75]' : 'leading-relaxed';
 
   return (
-    <main className="relative bg-white text-onyx pt-24 overflow-x-clip">
+    <main id="main" tabIndex={-1} className="relative bg-white text-onyx pt-24 overflow-x-clip">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(architectSchema(lang)) }} />
       {/* HERO: the portrait sketch drawn straight onto the blueprint grid */}
       <section className={`relative ${SECTION_X} pt-12 md:pt-20 pb-20 md:pb-28`}>

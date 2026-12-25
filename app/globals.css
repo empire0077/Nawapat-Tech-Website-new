@@ -38,6 +38,11 @@
     outline-offset: 3px;
   }
 
+  /* The skip link moves focus to <main>; the page itself needs no ring. */
+  main:focus {
+    outline: none;
+  }
+
   ::selection {
     background-color: var(--color-navy);
     color: #ffffff;

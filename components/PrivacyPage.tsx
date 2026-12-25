@@ -10,7 +10,7 @@ export function PrivacyPage({ lang }: { lang: Language }) {
   const body = th ? 'leading-[1.75]' : 'leading-relaxed';
 
   return (
-    <main className="min-h-screen bg-white text-onyx pt-28 pb-24">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-white text-onyx pt-28 pb-24">
       <article className={`${CONTAINER} ${SECTION_X}`}>
         <div className="max-w-[68ch]">
           <h1 className={`text-4xl md:text-5xl font-medium leading-tight ${th ? '' : 'tracking-tight'}`}>
