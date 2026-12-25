@@ -40,7 +40,7 @@ export function NotFoundView() {
   const th = lang === 'th';
 
   return (
-    <main className={`min-h-screen bg-white text-onyx pt-40 pb-24 ${SECTION_X} relative`}>
+    <main id="main" tabIndex={-1} className={`min-h-screen bg-white text-onyx pt-40 pb-24 ${SECTION_X} relative`}>
       <div className="absolute inset-0 pointer-events-none opacity-[0.02] blueprint-grid" />
       <div className="relative max-w-2xl">
         <p className="text-sm text-slate tabular-nums">404</p>

@@ -46,15 +46,34 @@ export function Navbar() {
     { path: '/#advisory', label: t.nav.advisory, active: section === 'advisory' },
   ];
 
+  const langButton = (code: 'th' | 'en', label: string, name: string) => (
+    <button
+      type="button"
+      lang={code}
+      aria-pressed={lang === code}
+      aria-label={name}
+      onClick={() => setLang(code)}
+      className={`var-font-anim inline-flex items-center justify-center min-w-11 min-h-11 ${lang === code ? 'text-onyx font-semibold' : 'text-slate hover:text-onyx'}`}
+    >
+      {label}
+    </button>
+  );
   const langSwitch = (
-    <div className="flex items-center space-x-4 text-xs tracking-widest" role="group" aria-label="Language">
-      <button onClick={() => setLang('th')} className={`var-font-anim ${lang === 'th' ? 'text-onyx font-semibold' : 'text-slate hover:text-onyx'}`}>TH</button>
-      <span className="text-gray-300">|</span>
-      <button onClick={() => setLang('en')} className={`var-font-anim ${lang === 'en' ? 'text-onyx font-semibold' : 'text-slate hover:text-onyx'}`}>EN</button>
+    <div className="flex items-center text-xs tracking-widest" role="group" aria-label={lang === 'th' ? 'ภาษา' : 'Language'}>
+      {langButton('th', 'TH', 'ภาษาไทย')}
+      <span className="text-gray-300" aria-hidden="true">|</span>
+      {langButton('en', 'EN', 'English')}
     </div>
   );
 
   return (
+    <>
+    <a
+      href="#main"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-onyx focus:text-white focus:px-4 focus:py-3 focus:text-sm"
+    >
+      {lang === 'th' ? 'ข้ามไปยังเนื้อหา' : 'Skip to content'}
+    </a>
     <nav className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 border-b border-gray-100 transition-all duration-500">
       <div className={`${CONTAINER} py-6 ${SECTION_X} flex items-center justify-between`}>
         <Link href={href('/')} className="flex items-center group" aria-label="Home">
@@ -109,5 +128,6 @@ export function Navbar() {
         </div>
       )}
     </nav>
+    </>
   );
 }

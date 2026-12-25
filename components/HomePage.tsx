@@ -33,7 +33,7 @@ export function HomePage() {
   const personSchema = homeSchema(lang);
 
   return (
-    <main className="min-h-screen bg-white text-onyx pt-24 overflow-hidden selection:bg-navy selection:text-white">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-white text-onyx pt-24 overflow-hidden selection:bg-navy selection:text-white">
       {/* Insert JSON-LD Person-centric Schema */}
       <script
         type="application/ld+json"
@@ -65,8 +65,16 @@ export function HomePage() {
                 )}
               </h1>
             </FadeIn>
+            <FadeIn delay={0.15}>
+              <p className="text-base md:text-lg">
+                <Link href={href('/architect')} className="font-medium text-onyx underline decoration-gray-300 underline-offset-4 hover:decoration-navy">
+                  <span className="whitespace-nowrap">{architect.name[lang]}</span>
+                </Link>
+                <span className="text-slate"> · {architect.role[lang]}</span>
+              </p>
+            </FadeIn>
             <FadeIn delay={0.2}>
-              <p className="text-base sm:text-lg md:text-xl text-slate leading-relaxed max-w-2xl font-light">
+              <p className={`text-base sm:text-lg md:text-xl text-onyx/80 max-w-2xl ${lang === 'th' ? 'leading-[1.75]' : 'leading-relaxed'}`}>
                 {t.hero.subHeadline}
               </p>
             </FadeIn>
@@ -147,7 +155,7 @@ export function HomePage() {
                               <Icon className={`w-4 h-4 shrink-0 ${isNew ? 'text-navy' : 'text-slate'}`} aria-hidden="true" />
                               {item.title}
                             </h3>
-                            <p className={`mt-3 text-slate text-base font-light ${body}`}>{item.desc}</p>
+                            <p className={`mt-3 text-onyx/90 text-base ${body}`}>{item.desc}</p>
                           </div>
                         );
                       })}
@@ -188,7 +196,7 @@ export function HomePage() {
                       </p>
                       <h3 className="mt-3 text-xl md:text-2xl font-medium text-onyx tracking-tight group-hover:text-navy transition-colors">{item.title}</h3>
                       <p className="mt-1 text-sm text-slate">{item.plain[lang]}</p>
-                      <p className={`mt-6 text-slate text-base font-light ${body}`}>{item.scope[lang]}</p>
+                      <p className={`mt-6 text-onyx/90 text-base ${body}`}>{item.scope[lang]}</p>
                     </div>
                     <div className="pt-8 mt-8 border-t border-gray-200">
                       <p className="text-3xl font-light text-navy tabular-nums tracking-tight">{item.result[lang]}</p>
@@ -232,7 +240,7 @@ export function HomePage() {
           </FadeIn>
           
           <FadeIn delay={0.1}>
-            <p className="text-slate text-base md:text-lg font-light max-w-xl mx-auto leading-relaxed">
+            <p className="text-onyx/80 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
               {lang === 'th' 
                 ? 'ร่วมสนทนากลยุทธ์เพื่อปรับสถาปัตยกรรมระดับองค์กรของคุณให้ตอบรับกับอนาคต AI แบบไร้รอยต่อ' 
                 : 'Initiate a direct dialogue with Dr. Nawapat Thamchob to design an intelligent, high-resiliency digital footprint for your enterprise.'}

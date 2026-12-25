@@ -69,7 +69,7 @@ export function KnowledgeExplorer() {
           <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium text-onyx ${th ? '' : 'tracking-tight'}`}>
             {th ? 'โครงข่ายความรู้สถาปัตยกรรมอัจฉริยะ' : 'Cognitive Knowledge Network'}
           </h2>
-          <p className={`mt-4 max-w-[65ch] text-base md:text-lg text-slate font-light ${th ? 'leading-[1.75]' : 'leading-relaxed'}`}>
+          <p className={`mt-4 max-w-[65ch] text-base md:text-lg text-onyx/80 ${th ? 'leading-[1.75]' : 'leading-relaxed'}`}>
             {th
               ? 'ระบบนิเวศความรู้องค์รวมที่มีชีวิต ทุกบทความถูกจัดตำแหน่งตามหลักวิชาชีพและเชื่อมต่อกันเป็นเครือข่ายใยแมงมุมเชิงความหมาย (Semantic Graph) เพื่อปูทางสู่ความชาญฉลาดในระดับเอ็นเตอร์ไพรส์'
               : 'A living, interconnected knowledge ecosystem. Every concept operates as a logical node mapped under professional guidelines, ensuring a semantic web of actionable enterprise architectures.'}
@@ -116,7 +116,7 @@ export function KnowledgeExplorer() {
                         </Link>
                       ) : (th ? cat.titleTh : cat.titleEn)}
                     </h3>
-                    <p className={`text-slate text-sm sm:text-base font-light ${th ? 'leading-[1.75]' : 'leading-relaxed'}`}>
+                    <p className={`text-onyx/90 text-sm sm:text-base ${th ? 'leading-[1.75]' : 'leading-relaxed'}`}>
                       {th ? cat.descTh : cat.descEn}
                     </p>
                   </div>

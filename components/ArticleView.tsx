@@ -46,7 +46,7 @@ export function ArticleView({ article }: ArticleViewProps) {
   const pathOf = (ref: string) => (ref.includes('/') ? `/${ref}` : `/${article.category}/${ref}`);
 
   return (
-    <main className="min-h-screen bg-white text-onyx pt-28 pb-24 selection:bg-navy selection:text-white relative">
+    <main id="main" tabIndex={-1} className="min-h-screen bg-white text-onyx pt-28 pb-24 selection:bg-navy selection:text-white relative">
       {/* Insert JSON-LD Schema */}
       <script
         type="application/ld+json"
@@ -73,7 +73,7 @@ export function ArticleView({ article }: ArticleViewProps) {
               <h1 className={`text-3xl sm:text-4xl md:text-5xl font-medium text-onyx leading-[1.15] ${tight} [text-wrap:balance]`}>
                 {title}
               </h1>
-              <p className={`text-lg md:text-xl text-slate font-light ${body}`}>
+              <p className={`text-lg md:text-xl text-onyx/80 ${body}`}>
                 {excerpt}
               </p>
               <p className="text-sm text-slate">
@@ -96,7 +96,7 @@ export function ArticleView({ article }: ArticleViewProps) {
                   <h2 className={`text-xl sm:text-2xl font-medium text-onyx ${tight}`}>
                     {section.heading}
                   </h2>
-                  <p className={`text-base text-slate font-light ${body}`}>
+                  <p className={`text-base text-onyx/90 ${body}`}>
                     {section.body}
                   </p>
 
@@ -105,7 +105,7 @@ export function ArticleView({ article }: ArticleViewProps) {
                       {section.bullets.map((bullet, bIdx) => {
                         const parts = bullet.split(':');
                         return (
-                          <li key={bIdx} className={`flex items-start gap-3 text-base text-slate font-light ${body}`}>
+                          <li key={bIdx} className={`flex items-start gap-3 text-base text-onyx/90 ${body}`}>
                             <span className="mt-[0.7em] w-1.5 h-1.5 bg-onyx shrink-0" aria-hidden="true" />
                             <div>
                               {parts.length > 1 ? (
