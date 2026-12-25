@@ -4,16 +4,26 @@ import { absoluteUrl, SITE_URL } from '@/i18n/locale';
 import { Article, articles } from './articles';
 
 const SITE_NAME = 'Nawapat Tech';
-const OG_IMAGE = '/Em11.jpg';
+const TITLE_MAX = 60;
+
+/** Share image for a page, generated at build time by app/og/[...path]/route.tsx.
+ *  '/' → '/og/en/home.png', '/ai/x' → '/og/th/ai/x.png' */
+export function ogImagePath(lang: Language, pagePath: string): string {
+  const key = pagePath === '/' ? 'home' : pagePath.replace(/^\//, '');
+  return `/og/${lang}/${key}.png`;
+}
 
 export const siteText = {
   en: {
     title: 'Nawapat Thamchob | AI Strategy | Enterprise Architecture',
     description:
-      'Dr. Nawapat Thamchob is an Enterprise Architect specializing in AI Architecture, Enterprise Architecture, Digital Transformation, and Intelligent Enterprise Systems.',
+      'Dr. Nawapat Thamchob, Enterprise Architect and AI Strategist: AI architecture, enterprise architecture, digital transformation and intelligent systems.',
     architectTitle: 'The Architect | Dr. Nawapat Thamchob',
     architectDescription:
       'Background, research and enterprise transformation work of Dr. Nawapat Thamchob, Enterprise Architect and AI Strategist.',
+    privacyTitle: 'Privacy Policy | Nawapat Tech',
+    privacyDescription:
+      'What nawapat.tech collects, why, which service providers are involved, and your rights under Thailand’s Personal Data Protection Act (PDPA).',
   },
   th: {
     title: 'ดร. นวภัทร์ ธรรมชอบ | กลยุทธ์ AI | สถาปัตยกรรมองค์กร',
@@ -22,6 +32,9 @@ export const siteText = {
     architectTitle: 'สถาปนิก | ดร. นวภัทร์ ธรรมชอบ',
     architectDescription:
       'ประวัติ งานวิจัย และผลงานการเปลี่ยนผ่านองค์กรของ ดร. นวภัทร์ ธรรมชอบ สถาปนิกองค์กรและนักวางกลยุทธ์ AI',
+    privacyTitle: 'นโยบายความเป็นส่วนตัว | Nawapat Tech',
+    privacyDescription:
+      'ข้อมูลที่ nawapat.tech เก็บ เหตุผลที่เก็บ ผู้ให้บริการที่เกี่ยวข้อง และสิทธิของคุณตามกฎหมายคุ้มครองข้อมูลส่วนบุคคล (PDPA)',
   },
 } as const;
 
@@ -36,6 +49,8 @@ type PageSeo = {
 
 export function buildMetadata({ lang, path, title, description, type = 'website' }: PageSeo): Metadata {
   const url = absoluteUrl(lang, path);
+  const image = ogImagePath(lang, path);
+  const imageAlt = title.split(' | ')[0];
   return {
     metadataBase: new URL(SITE_URL),
     title,
@@ -56,13 +71,13 @@ export function buildMetadata({ lang, path, title, description, type = 'website'
       description,
       locale: lang === 'th' ? 'th_TH' : 'en_US',
       alternateLocale: lang === 'th' ? 'en_US' : 'th_TH',
-      images: [{ url: OG_IMAGE, alt: lang === 'th' ? 'ดร. นวภัทร์ ธรรมชอบ' : 'Dr. Nawapat Thamchob' }],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [OG_IMAGE],
+      images: [{ url: image, alt: imageAlt }],
     },
   };
 }
@@ -77,13 +92,20 @@ export function architectMetadata(lang: Language): Metadata {
   return buildMetadata({ lang, path: '/architect', title: t.architectTitle, description: t.architectDescription });
 }
 
+export function privacyMetadata(lang: Language): Metadata {
+  const t = siteText[lang];
+  return buildMetadata({ lang, path: '/privacy', title: t.privacyTitle, description: t.privacyDescription });
+}
+
 export function articleMetadata(article: Article, lang: Language): Metadata {
-  const title = lang === 'th' ? article.titleTh : article.titleEn;
+  const title = article.metaTitle?.[lang] ?? (lang === 'th' ? article.titleTh : article.titleEn);
   const description = lang === 'th' ? article.excerptTh : article.excerptEn;
+  const withSite = `${title} | ${SITE_NAME}`;
   return buildMetadata({
     lang,
     path: `/${article.category}/${article.slug}`,
-    title: `${title} | ${SITE_NAME}`,
+    // Keep titles inside what search results show; drop the site name when it would overflow.
+    title: withSite.length > TITLE_MAX ? title : withSite,
     description,
     type: 'article',
   });

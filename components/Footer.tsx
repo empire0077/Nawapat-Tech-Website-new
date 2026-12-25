@@ -5,7 +5,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { Logo } from './Logo';
 import { SECTION_X, CONTAINER } from '@/lib/layout';
 import { BOOKING_URL, CONTACT_EMAIL, mailtoLink } from '@/lib/contact';
-import { OPEN_CONSENT_EVENT } from '@/lib/analytics';
+import { CookieSettingsButton } from './ConsentAnalytics';
 
 export function Footer() {
   const { t, lang, href } = useLanguage();
@@ -61,13 +61,15 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-slate">
           <p>© {currentYear} Nawapat Tech. {t.advisory.rights}</p>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
-            className="self-start sm:self-auto text-slate hover:text-onyx underline underline-offset-4 decoration-gray-300 transition-colors"
-          >
-            {th ? 'ตั้งค่าคุกกี้' : 'Cookie settings'}
-          </button>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href={href('/privacy')} className="text-slate hover:text-onyx underline underline-offset-4 decoration-gray-300 transition-colors">
+              {th ? 'นโยบายความเป็นส่วนตัว' : 'Privacy policy'}
+            </Link>
+            <CookieSettingsButton
+              label={th ? 'ตั้งค่าคุกกี้' : 'Cookie settings'}
+              className="text-slate hover:text-onyx underline underline-offset-4 decoration-gray-300 transition-colors"
+            />
+          </div>
         </div>
       </div>
     </footer>
