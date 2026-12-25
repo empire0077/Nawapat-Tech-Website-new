@@ -1,17 +1,41 @@
 import { Metadata } from "next";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Thai, IBM_Plex_Mono } from "next/font/google";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { SITE_URL } from "@/i18n/locale";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
+
+const plexThai = IBM_Plex_Sans_Thai({
+  subsets: ["thai"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-plex-thai",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+
+// Per-page title, description, canonical and hreflang come from lib/seo.ts.
 export const metadata: Metadata = {
-  title: "Nawapat Thamchob | AI Strategy | Enterprise Architecture",
-  description: "Dr. Nawapat Thamchob is an Enterprise Architect specializing in AI Architecture, Enterprise Architecture, Digital Transformation, and Intelligent Enterprise Systems.",
+  metadataBase: new URL(SITE_URL),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // Thai pages get lang="th" written into their HTML by scripts/postbuild.mjs.
+    <html lang="en" className={`${plexSans.variable} ${plexThai.variable} ${plexMono.variable}`}>
       <body className="antialiased">
         <LanguageProvider>
           <Navbar />
@@ -22,4 +46,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-
