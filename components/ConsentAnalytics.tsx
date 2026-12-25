@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Script from 'next/script';
+import Link from 'next/link';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { BOOKING_URL } from '@/lib/contact';
 import { GA_ID, GA_HOSTS, CONSENT_KEY, OPEN_CONSENT_EVENT } from '@/lib/analytics';
@@ -21,12 +22,14 @@ const copy = {
     accept: 'Accept',
     decline: 'Decline',
     label: 'Cookie consent',
+    policy: 'Privacy policy',
   },
   th: {
     text: 'เว็บไซต์นี้ใช้คุกกี้ของ Google Analytics เพื่อดูว่าผู้เข้าชมใช้งานเว็บอย่างไร จะไม่มีการเก็บข้อมูลจนกว่าคุณจะกดยอมรับ',
     accept: 'ยอมรับ',
     decline: 'ไม่ยอมรับ',
     label: 'การยินยอมใช้คุกกี้',
+    policy: 'นโยบายความเป็นส่วนตัว',
   },
 };
 
@@ -48,7 +51,7 @@ function clearGaCookies() {
  * are sent as the GA events book_call and email_click.
  */
 export function ConsentAnalytics() {
-  const { lang } = useLanguage();
+  const { lang, href } = useLanguage();
   const t = copy[lang];
   const [consent, setConsent] = useState<Consent>(null);
   const [open, setOpen] = useState(false);
@@ -106,7 +109,12 @@ export function ConsentAnalytics() {
           className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white/95 backdrop-blur px-6 md:px-16 lg:px-24 py-4"
         >
           <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-            <p className={`flex-1 text-sm text-onyx/90 ${lang === 'th' ? 'leading-[1.7]' : 'leading-relaxed'}`}>{t.text}</p>
+            <p className={`flex-1 text-sm text-onyx/90 ${lang === 'th' ? 'leading-[1.7]' : 'leading-relaxed'}`}>
+              {t.text}{' '}
+              <Link href={href('/privacy')} className="underline underline-offset-4 decoration-gray-300 hover:decoration-onyx">
+                {t.policy}
+              </Link>
+            </p>
             <div className="flex gap-3 shrink-0">
               <button
                 type="button"
@@ -127,5 +135,14 @@ export function ConsentAnalytics() {
         </div>
       )}
     </>
+  );
+}
+
+/** Button that reopens the consent banner (footer and privacy page). */
+export function CookieSettingsButton({ label, className }: { label: string; className?: string }) {
+  return (
+    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))} className={className}>
+      {label}
+    </button>
   );
 }

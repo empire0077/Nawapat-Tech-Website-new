@@ -33,6 +33,7 @@ const plexMono = IBM_Plex_Mono({
 // Per-page title, description, canonical and hreflang come from lib/seo.ts.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: { apple: '/apple-touch-icon.png' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

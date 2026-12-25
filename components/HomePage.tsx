@@ -1,7 +1,6 @@
 'use client';
 
 import { useLanguage } from '@/i18n/LanguageContext';
-import { absoluteUrl } from "@/i18n/locale";
 import { FadeIn } from '@/components/FadeIn';
 import { SECTION_X, SECTION_Y, CONTAINER } from '@/lib/layout';
 import { 
@@ -23,7 +22,7 @@ const showcaseProjects: Transformation[] = architect.showcase
   .map((title) => architect.transformations.find((p) => p.title === title))
   .filter((p): p is Transformation => Boolean(p));
 
-import { articles, generatePersonSchema } from '@/lib/articles';
+import { homeSchema, jsonLd } from '@/lib/schema';
 
 export function HomePage() {
   const { t, lang, href } = useLanguage();
@@ -31,18 +30,14 @@ export function HomePage() {
   const tight = th ? '' : 'tracking-tight';
   const body = th ? 'leading-[1.75]' : 'leading-relaxed';
 
-  const absoluteArticles = articles.map(art => ({
-    title: lang === 'th' ? art.titleTh : art.titleEn,
-    url: absoluteUrl(lang, `/${art.category}/${art.slug}`)
-  }));
-  const personSchema = generatePersonSchema(absoluteArticles);
+  const personSchema = homeSchema(lang);
 
   return (
     <main className="min-h-screen bg-white text-onyx pt-24 overflow-hidden selection:bg-navy selection:text-white">
       {/* Insert JSON-LD Person-centric Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(personSchema) }}
       />
 
       {/* Background blueprint grid overlay */}

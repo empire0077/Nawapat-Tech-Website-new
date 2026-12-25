@@ -7,18 +7,17 @@ export const dynamic = 'force-static';
 // Every page exists in English (/...) and Thai (/th/...); each entry lists both.
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    { path: '/', priority: 1.0 },
-    { path: '/architect', priority: 0.8 },
-    ...articles.map((art) => ({ path: `/${art.category}/${art.slug}`, priority: 0.7 })),
+    { path: '/' },
+    { path: '/architect' },
+    { path: '/privacy' },
+    ...articles.map((art) => ({ path: `/${art.category}/${art.slug}` })),
   ];
-  const lastModified = new Date();
 
-  return paths.flatMap(({ path, priority }) =>
+  // No lastModified: content has no per-page edit dates, and a build timestamp
+  // on every URL teaches search engines to ignore the field.
+  return paths.flatMap(({ path }) =>
     (['en', 'th'] as const).map((lang) => ({
       url: absoluteUrl(lang, path),
-      lastModified,
-      changeFrequency: 'monthly' as const,
-      priority,
       alternates: {
         languages: { en: absoluteUrl('en', path), th: absoluteUrl('th', path) },
       },

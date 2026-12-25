@@ -10,6 +10,7 @@ import { AdvisoryContact } from '@/components/AdvisoryContact';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { architect, architectText, projectId } from '@/lib/architect';
 import { BOOKING_URL, mailtoLink } from '@/lib/contact';
+import { architectSchema, jsonLd } from '@/lib/schema';
 
 
 export function ArchitectPage() {
@@ -21,6 +22,7 @@ export function ArchitectPage() {
 
   return (
     <main className="relative bg-white text-onyx pt-24 overflow-x-clip">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(architectSchema(lang)) }} />
       {/* HERO: the portrait sketch drawn straight onto the blueprint grid */}
       <section className={`relative ${SECTION_X} pt-12 md:pt-20 pb-20 md:pb-28`}>
         <div

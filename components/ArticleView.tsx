@@ -3,8 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { absoluteUrl } from "@/i18n/locale";
-import { Article, articles, generateArticleSchema } from '@/lib/articles';
+import { Article, articles } from '@/lib/articles';
+import { articleSchema, jsonLd } from '@/lib/schema';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
 import { architect } from '@/lib/architect';
@@ -17,8 +17,7 @@ interface ArticleViewProps {
 
 export function ArticleView({ article }: ArticleViewProps) {
   const { lang, href } = useLanguage();
-  const currentUrl = absoluteUrl(lang, `/${article.category}/${article.slug}`);
-  const schemaJson = generateArticleSchema(article, currentUrl);
+  const schemaJson = articleSchema(article, lang);
 
   const title = lang === 'th' ? article.titleTh : article.titleEn;
   const excerpt = lang === 'th' ? article.excerptTh : article.excerptEn;
@@ -47,7 +46,7 @@ export function ArticleView({ article }: ArticleViewProps) {
       {/* Insert JSON-LD Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJson) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(schemaJson) }}
       />
 
       <div className="absolute inset-0 pointer-events-none opacity-[0.01] blueprint-grid z-0" />
