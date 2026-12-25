@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { Logo } from './Logo';
 import { SECTION_X, CONTAINER } from '@/lib/layout';
-import { BOOKING_URL, CONTACT_EMAIL, mailtoLink } from '@/lib/contact';
+import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, mailtoLink } from '@/lib/contact';
 import { CookieSettingsButton } from './ConsentAnalytics';
 
 export function Footer() {
@@ -54,6 +54,9 @@ export function Footer() {
               )}
               <li>
                 <a href={mailtoLink(t.advisory.emailSubject, t.advisory.emailBody)} className={linkClass}>{CONTACT_EMAIL}</a>
+              </li>
+              <li>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer me" className={linkClass}>LinkedIn</a>
               </li>
             </ul>
           </div>

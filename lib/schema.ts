@@ -1,7 +1,8 @@
 import type { Language } from '@/i18n/dictionaries';
 import { absoluteUrl, SITE_URL } from '@/i18n/locale';
 import { architect } from './architect';
-import type { Article } from './articles';
+import { articleDates, type Article } from './articles';
+import { LINKEDIN_URL } from './contact';
 import { ogImagePath } from './seo';
 
 /*
@@ -36,6 +37,7 @@ function person(lang: Language) {
     description: architect.thesis[lang],
     url: absoluteUrl(lang, '/architect'),
     image: `${SITE_URL}/Em11.jpg`,
+    sameAs: [LINKEDIN_URL],
     knowsAbout,
     hasCredential: architect.credentials.map((c) => ({
       '@type': 'EducationalOccupationalCredential',
@@ -91,6 +93,7 @@ export function articleSchema(article: Article, lang: Language) {
   const url = absoluteUrl(lang, path);
   const home = absoluteUrl(lang, '/');
   const title = lang === 'th' ? article.titleTh : article.titleEn;
+  const dates = articleDates(article);
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -101,6 +104,8 @@ export function articleSchema(article: Article, lang: Language) {
         headline: title,
         description: lang === 'th' ? article.excerptTh : article.excerptEn,
         inLanguage: lang,
+        datePublished: dates.published,
+        dateModified: dates.modified,
         image: `${SITE_URL}${ogImagePath(lang, path)}`,
         about: { '@type': 'Thing', name: article.subCategory[lang] },
         author: personRef(lang),
