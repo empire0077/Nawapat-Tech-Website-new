@@ -12,8 +12,6 @@ export const dictionaries = {
       headlineP2: 'Start Building',
       headlineHighlight: 'Living Ecosystems.',
       subHeadline: 'Architecting enterprise systems that shift from rigid instructions to intelligent, adaptive living assets.',
-      cta: 'Request Strategic Architecture Review',
-      imagePlaceholder: 'Place the provided professional headshot of Nawapat Thamchob here.',
     },
     paradigm: {
       title: 'The Paradigm Shift:',
@@ -40,15 +38,13 @@ export const dictionaries = {
     },
     showcase: {
       title: 'Enterprise Solutions Showcase',
-      s1Title: 'Automated SCADA Pipeline',
-      s1Desc: 'Industrial telemetry processing architecture capable of real-time anomaly detection and predictive maintenance scaling across thousands of endpoint sensors.',
-      s2Title: 'Data Collection Engine',
-      s2Desc: 'A unified, self-healing ingestion framework designed to harmonize unstructured enterprise data into semantically structured, AI-ready assets.',
-      cta: 'Inquire for Enterprise Licensing',
+      deployed: 'Deployed',
+      inDevelopment: 'In development',
+      cta: 'Discuss a similar project',
     },
     advisory: {
       title: 'Ready to transition from Legacy to Living Asset?',
-      cta: 'Initiate Advisory Dialogue',
+      cta: 'Email',
       emailSubject: 'Advisory inquiry: Enterprise Architecture & AI',
       emailBody: 'Dear Dr. Nawapat,\n\nOrganization:\nRole:\nWhat we would like to discuss:\n\nThank you,',
       orEmail: 'Or email directly',
@@ -68,12 +64,11 @@ export const dictionaries = {
       advisory: 'ที่ปรึกษา',
     },
     hero: {
-      headlineP1: 'หยุดฝืนรันอนาคต บนสถาปัตยกรรมของเมื่อวาน',
+      // '|' marks an allowed line break inside a phrase; each phrase is never split mid-word.
+      headlineP1: 'หยุดฝืนรันอนาคต บนสถาปัตยกรรม|ของเมื่อวาน',
       headlineP2: '',
       headlineHighlight: '',
       subHeadline: 'การเปลี่ยนผ่านสู่ยุค AI ไม่ใช่แค่การซื้อเครื่องมือล้ำสมัย แต่คือการกล้ารื้อโครงสร้างที่ตายตัว เพื่อสร้าง \'ระบบนิเวศที่มีชีวิต\' ที่คิดและขยายตัวได้เอง... โครงสร้างของคุณพร้อมสำหรับสมการนี้แล้วหรือยัง?',
-      cta: 'ขอรับการประเมินสถาปัตยกรรมองค์กร',
-      imagePlaceholder: 'วางรูปถ่ายโปรไฟล์แบบมืออาชีพของคุณ Nawapat Thamchob ที่นี่',
     },
     paradigm: {
       title: 'การเปลี่ยนผ่านกระบวนทัศน์:',
@@ -100,15 +95,13 @@ export const dictionaries = {
     },
     showcase: {
       title: 'ตัวอย่างโซลูชันระดับองค์กร',
-      s1Title: 'ท่อส่งข้อมูล SCADA อัตโนมัติ',
-      s1Desc: 'สถาปัตยกรรมการประมวลผลข้อมูลอุตสาหกรรม ที่สามารถตรวจจับความผิดปกติแบบเรียลไทม์ และคาดการณ์การบำรุงรักษา ครอบคลุมเซ็นเซอร์ปลายทางนับพันจุด',
-      s2Title: 'กลไกรวบรวมข้อมูล',
-      s2Desc: 'กรอบการนำเข้าข้อมูลแบบรวมศูนย์ที่ฟื้นฟูตัวเองได้ ออกแบบมาเพื่อประสานข้อมูลองค์กรที่ไม่มีโครงสร้าง ให้เป็นสินทรัพย์ที่มีโครงสร้างเชิงความหมายและพร้อมสำหรับ AI',
-      cta: 'สอบถามข้อมูลไลเซนส์ระดับองค์กร',
+      deployed: 'ใช้งานจริง',
+      inDevelopment: 'กำลังพัฒนา',
+      cta: 'ปรึกษาโครงการลักษณะนี้',
     },
     advisory: {
       title: 'พร้อมที่จะเปลี่ยนผ่านจากระบบเก่า สู่สินทรัพย์ที่มีชีวิตแล้วหรือยัง?',
-      cta: 'เริ่มต้นการสนทนาเพื่อให้คำปรึกษา',
+      cta: 'ส่งอีเมล',
       emailSubject: 'ขอคำปรึกษา: สถาปัตยกรรมองค์กรและ AI',
       emailBody: 'เรียน ดร. นวภัทร์\n\nองค์กร:\nตำแหน่ง:\nเรื่องที่ต้องการปรึกษา:\n\nขอบคุณครับ/ค่ะ',
       orEmail: 'หรือส่งอีเมลโดยตรง',

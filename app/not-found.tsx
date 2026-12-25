@@ -31,7 +31,7 @@ export default function NotFound() {
 
         <Link 
           href="/" 
-          className="inline-flex items-center justify-center px-6 py-2.5 border border-onyx text-xs uppercase tracking-widest font-mono text-onyx hover:bg-onyx hover:text-white transition-all duration-300 ease-out cursor-pointer w-full sm:w-auto"
+          className="inline-flex items-center justify-center px-7 py-4 bg-onyx text-white text-sm font-medium hover:bg-navy transition-colors w-full sm:w-auto"
           id="not-found-home-link"
         >
           Return Home / กลับหน้าหลัก

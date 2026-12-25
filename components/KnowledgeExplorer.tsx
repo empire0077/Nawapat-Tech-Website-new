@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { articles } from '@/lib/articles';
 import { 
-  Network, 
   Layers, 
   Cpu, 
   Globe, 
@@ -33,7 +32,6 @@ export function KnowledgeExplorer() {
       descEn: 'The structural core of the enterprise, defining capabilities, data, systems, and security matrices.',
       descTh: 'รากฐานสถาปัตยกรรมระดับองค์กรที่ควบคุม ทิศทางธุรกิจ เทคโนโลยี ข้อมูล และความปลอดภัยแบบบูรณาการ',
       color: 'border-slate-300 hover:border-slate-800 text-slate-800 bg-slate-50/50',
-      badge: 'THE CORE TREE'
     },
     {
       id: 'frameworks',
@@ -43,7 +41,6 @@ export function KnowledgeExplorer() {
       descEn: 'Proprietary models for assessing feasibility, organizational speed, and predictive future states.',
       descTh: 'ตัวแบบสถาปัตยกรรมเพื่อประเมินความพร้อมเทคโนโลยี โครงสร้างพีระมิดปฏิบัติการ และการมองอนาคต',
       color: 'border-slate-300 hover:border-slate-800 text-slate-800 bg-slate-50/50',
-      badge: 'METHODOLOGY'
     },
     {
       id: 'ai',
@@ -53,7 +50,6 @@ export function KnowledgeExplorer() {
       descEn: 'Scaling machine intelligence securely from isolated prompts to autonomous multi-agent networks.',
       descTh: 'การยกระดับสมรรถนะปัญญาประดิษฐ์ ตั้งแต่ระบบปัญญาประดิษฐ์สร้างสรรค์ ไปจนถึงระบบตัวแทนอิสระ',
       color: 'border-slate-300 hover:border-slate-800 text-slate-800 bg-slate-50/50',
-      badge: 'COGNITIVE LAYER'
     },
     {
       id: 'digital-transformation',
@@ -63,7 +59,6 @@ export function KnowledgeExplorer() {
       descEn: 'Translating cognitive technology into high-impact industries: government, utilities, and SCADA systems.',
       descTh: 'การนำเทคโนโลยีดิจิทัลและสมาร์ทกริดไปใช้จริงในภาคอุตสาหกรรม สาธารณูปโภค และงานบริการภาครัฐ',
       color: 'border-slate-300 hover:border-slate-800 text-slate-800 bg-slate-50/50',
-      badge: 'TRANSFORMATION LAYER'
     }
   ];
 
@@ -86,11 +81,7 @@ export function KnowledgeExplorer() {
         {/* SECTION HEADER */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-slate-50 border border-gray-100 rounded-full text-xs font-mono tracking-widest text-slate uppercase">
-              <Network className="w-3.5 h-3.5 text-onyx" />
-              <span>Expert Knowledge Network</span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-onyx">
+            <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium text-onyx ${lang === 'en' ? 'tracking-tight' : ''}`}>
               {lang === 'th' ? 'โครงข่ายความรู้สถาปัตยกรรมอัจฉริยะ' : 'Cognitive Knowledge Network'}
             </h2>
             <p className="text-slate text-sm sm:text-base font-light leading-relaxed">
@@ -140,7 +131,6 @@ export function KnowledgeExplorer() {
                       <div className="w-10 h-10 border border-gray-200/50 bg-white shadow-sm flex items-center justify-center rounded">
                         <CatIcon className="w-5 h-5 text-onyx" />
                       </div>
-                      <span className="text-[9px] font-mono tracking-widest text-slate bg-white/60 border border-gray-100 px-2 py-0.5 rounded font-semibold">{cat.badge}</span>
                     </div>
 
                     <div className="space-y-2">
@@ -176,10 +166,9 @@ export function KnowledgeExplorer() {
                     </div>
                   </div>
 
-                  <div className="pt-8 mt-8 border-t border-gray-200/50 flex items-center justify-between text-[10px] font-mono text-slate">
-                    <span>SYS_NODES: {catArticles.length}</span>
-                    <span>RESTRICTED ACCESS</span>
-                  </div>
+                  <p className="pt-6 mt-8 border-t border-gray-200/50 text-sm text-slate tabular-nums">
+                    {lang === 'th' ? `${catArticles.length} บทความ` : `${catArticles.length} articles`}
+                  </p>
                 </div>
               );
             })}

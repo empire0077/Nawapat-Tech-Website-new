@@ -20,6 +20,8 @@ export type Transformation = {
   resultNote?: Text;
   org?: Text;
   year?: string;
+  /** Shown as a badge on the home-page showcase. Defaults to deployed. */
+  status?: 'deployed' | 'development';
 };
 
 export type Publication = {
@@ -108,8 +110,17 @@ export const architect = {
       },
       result: { en: 'L1–L5', th: 'L1–L5' },
       resultNote: { en: 'individual readiness levels · in development', th: 'ระดับความพร้อมรายบุคคล · กำลังพัฒนา' },
+      status: 'development',
     },
   ] as Transformation[],
+
+  /** Projects featured on the home-page showcase, in display order (titles from transformations). */
+  showcase: [
+    'AI Readiness Assessment Platform',
+    'Competency 360 System',
+    'RPA Center of Excellence',
+    'AI Prompt Management',
+  ],
 
   publications: [
     {
