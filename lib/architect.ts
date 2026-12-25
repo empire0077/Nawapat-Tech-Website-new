@@ -96,6 +96,19 @@ export const architect = {
       result: { en: 'Org-wide', th: 'ทั้งองค์กร' },
       resultNote: { en: 'one central prompt library', th: 'คลัง Prompt กลางแห่งเดียว' },
     },
+    {
+      title: 'AI Readiness Assessment Platform',
+      plain: {
+        en: 'Measures how ready each public-sector employee is to work with AI',
+        th: 'ประเมินความพร้อมด้าน AI ของบุคลากรภาครัฐรายบุคคล',
+      },
+      scope: {
+        en: 'Designed a multi-agency assessment platform with scenario-based questions, repeat measurement and personal reports; the first rollout covers about 3,500 staff.',
+        th: 'ออกแบบแพลตฟอร์มประเมินที่รองรับหลายหน่วยงาน ใช้ข้อสอบสถานการณ์จำลอง วัดซ้ำได้ และมีรายงานรายบุคคล รอบแรกครอบคลุมบุคลากรราว 3,500 คน',
+      },
+      result: { en: 'L1–L5', th: 'L1–L5' },
+      resultNote: { en: 'individual readiness levels · in development', th: 'ระดับความพร้อมรายบุคคล · กำลังพัฒนา' },
+    },
   ] as Transformation[],
 
   publications: [
