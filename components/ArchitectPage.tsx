@@ -3,15 +3,14 @@
 import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CalendarDays, Mail } from 'lucide-react';
+import { SECTION_X, SECTION_Y } from '@/lib/layout';
+import { ArrowRight, CalendarDays, Mail } from 'lucide-react';
 import { FadeIn } from '@/components/FadeIn';
 import { AdvisoryContact } from '@/components/AdvisoryContact';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { architect, architectText } from '@/lib/architect';
 import { BOOKING_URL, mailtoLink } from '@/lib/contact';
 
-const SECTION_X = 'px-6 md:px-16 lg:px-24';
-const SECTION_Y = 'py-20 md:py-32';
 
 export function ArchitectPage() {
   const { lang, t, href } = useLanguage();
@@ -227,8 +226,8 @@ export function ArchitectPage() {
             href={href('/#knowledge-network')}
             className="mt-10 inline-flex items-center gap-2 text-sm text-slate hover:text-onyx underline underline-offset-4 decoration-gray-300"
           >
-            {t.nav.frameworks}
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            {lang === 'th' ? 'สำรวจโครงข่ายองค์ความรู้' : 'Explore the knowledge network'}
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
       </section>
