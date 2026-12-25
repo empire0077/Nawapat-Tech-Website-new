@@ -1,30 +1,14 @@
-import { ArticleView } from "@/components/ArticleView";
-import { articles } from "@/lib/articles";
-import { notFound } from "next/navigation";
+import { notFound } from 'next/navigation';
+import { ArticleView } from '@/components/ArticleView';
+import { articleRoute } from '@/lib/seo';
 
-interface PageProps {
-  params: Promise<{
-    slug: string;
-  }>;
-}
+const route = articleRoute('digital-transformation', 'en');
 
-export async function generateStaticParams() {
-  return articles
-    .filter((art) => art.category === "digital-transformation")
-    .map((art) => ({
-      slug: art.slug,
-    }));
-}
+export const generateStaticParams = route.generateStaticParams;
+export const generateMetadata = route.generateMetadata;
 
-export default async function DigitalTransformationArticlePage({ params }: PageProps) {
-  const { slug } = await params;
-  const article = articles.find(
-    (art) => art.category === "digital-transformation" && art.slug === slug
-  );
-
-  if (!article) {
-    notFound();
-  }
-
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const article = route.find((await params).slug);
+  if (!article) notFound();
   return <ArticleView article={article} />;
 }

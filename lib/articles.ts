@@ -798,28 +798,13 @@ export const articles: Article[] = [
         body: 'SCADA systems are the nervous system of industrial setups. They collect real-time data from remote sensors and issue control loops to physical components like valves, switches, and turbines.',
         bullets: [
           'High-Reliability Protocols: Implementing specialized secure industrial standards (e.g., Modbus, DNP3, OPC UA).',
-          'Network Isolation (Air-gapping): Isolating heavy operational technology from general office office systems to preempt malicious hacks.',
+          'Network Isolation (Air-gapping): Isolating heavy operational technology from general office systems to preempt malicious hacks.',
           'Visual Control Dashboards: Providing industrial engineers with clear, immediate status readings of production lines.'
         ]
       },
       {
         heading: 'Next-Generation Cyber-Physical Security',
         body: 'Since SCADA controls actual machinery, security is paramount. Advanced architectures inject cryptographic signatures into telemetry streams, preventing bad actors from sending spoofed control instructions to mechanical systems.'
-      }
-    ],
-    sectionsEn: [
-      {
-        heading: 'ระบบควบคุมและประมวลผลข้อมูลอุตสาหกรรม',
-        body: 'SCADA หรือระบบควบคุมโทรมาตรคือระบบประสาทส่วนกลางของการผลิตภาคอุตสาหกรรม ทำหน้าที่ดึงข้อมูลสถานะแบบเรียลไทม์จากระบบเซ็นเซอร์ระยะไกล พร้อมส่งสัญญาณควบคุมไปยังเครื่องจักร อุปกรณ์สับสวิตช์ วาล์ว และมอเตอร์หลัก',
-        bullets: [
-          'High-Reliability Protocols: การใช้โปรโตคอลมาตรฐานเครือข่ายอุตสาหกรรม (เช่น Modbus, DNP3, OPC UA) ที่มีเสถียรภาพ',
-          'Operational Technology Isolation: การแยกวงเครือข่ายควบคุมเครื่องจักรออกจากอินเทอร์เน็ตพนักงานทั่วไป เพื่อจำกัดพื้นที่ภัยคุกคาม',
-          'HMI (Human-Machine Interface): หน้าจอแผงควบคุมสถานะการผลิตที่ออกแบบให้เหมาะสมกับการสังเกตการณ์ของวิศวกรโรงงาน'
-        ]
-      },
-      {
-        heading: 'สถาปัตยกรรมไซเบอร์-กายภาพยุคใหม่',
-        body: 'เนื่องจากระบบนี้สั่งงานปั๊มน้ำหรือสวิตช์ไฟฟ้าขนาดใหญ่โดยตรง ความมั่นคงปลอดภัยทางไซเบอร์จึงถูกจัดให้อยู่ในลำดับสูงสุด สถาปัตยกรรมยุคใหม่จึงนำระบบตรวจสอบสิทธิ์ดิจิทัลมาใส่ในทุกคำสั่งและข้อมูลโทรมาตรเพื่อป้องกันการสวมรอยเจาะระบบ'
       }
     ],
     sectionsTh: [

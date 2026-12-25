@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export function KnowledgeExplorer() {
-  const { lang } = useLanguage();
+  const { lang, href } = useLanguage();
   const [activeTab, setActiveTab] = useState<'layers' | 'pathway'>('layers');
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
@@ -163,7 +163,7 @@ export function KnowledgeExplorer() {
                         return (
                           <Link
                             key={art.slug}
-                            href={`/${cat.id}/${art.slug}`}
+                            href={href(`/${cat.id}/${art.slug}`)}
                             onMouseEnter={() => setHoveredNode(art.slug)}
                             onMouseLeave={() => setHoveredNode(null)}
                             className={`px-3.5 py-1.5 text-xs font-mono rounded border transition-all duration-300 flex items-center gap-1.5 ${isHovered ? 'bg-onyx text-white border-onyx scale-105 shadow-sm' : 'bg-white text-slate border-gray-100 hover:border-onyx/30 hover:text-onyx'}`}
@@ -212,7 +212,7 @@ export function KnowledgeExplorer() {
                   <div key={node.slug} className="flex flex-col md:flex-row items-center gap-4 relative">
                     {/* Node Card */}
                     <Link
-                      href={`/${node.cat}/${node.slug}`}
+                      href={href(`/${node.cat}/${node.slug}`)}
                       onMouseEnter={() => setHoveredNode(node.slug)}
                       onMouseLeave={() => setHoveredNode(null)}
                       className={`flex-1 w-full text-center p-5 border rounded-lg flex flex-col justify-between h-44 transition-all duration-300 hover:-translate-y-1 relative ${isHovered ? 'bg-onyx text-white border-onyx shadow-md' : 'bg-white text-onyx border-gray-100 hover:border-onyx/20'}`}

@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { absoluteUrl } from "@/i18n/locale";
 import { Article, articles, generateArticleSchema } from '@/lib/articles';
 import { 
   ArrowLeft, 
@@ -18,8 +19,8 @@ interface ArticleViewProps {
 }
 
 export function ArticleView({ article }: ArticleViewProps) {
-  const { lang } = useLanguage();
-  const currentUrl = `https://nawapat.tech/${article.category}/${article.slug}`;
+  const { lang, href } = useLanguage();
+  const currentUrl = absoluteUrl(lang, `/${article.category}/${article.slug}`);
   const schemaJson = generateArticleSchema(article, currentUrl);
 
   const title = lang === 'th' ? article.titleTh : article.titleEn;
@@ -45,7 +46,7 @@ export function ArticleView({ article }: ArticleViewProps) {
       <div className="max-w-screen-xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         {/* Navigation Breadcrumb */}
         <div className="mb-10 flex flex-wrap items-center gap-2 text-xs font-mono text-slate tracking-wider">
-          <Link href="/" className="hover:text-onyx transition-colors">HOME</Link>
+          <Link href={href("/")} className="hover:text-onyx transition-colors">HOME</Link>
           <ChevronRight className="w-3 h-3" />
           <span className="uppercase">{article.category.replace('-', ' ')}</span>
           <ChevronRight className="w-3 h-3" />
@@ -153,7 +154,7 @@ export function ArticleView({ article }: ArticleViewProps) {
               {/* Previous Node */}
               {article.prevSlug ? (
                 <Link 
-                  href={article.prevSlug.includes('/') ? `/${article.prevSlug}` : `/${article.category}/${article.prevSlug}`}
+                  href={href(article.prevSlug.includes('/') ? `/${article.prevSlug}` : `/${article.category}/${article.prevSlug}`)}
                   className="group flex flex-col p-5 border border-gray-100 hover:border-onyx/20 rounded-lg hover:bg-slate-50 transition-all duration-300 text-left"
                 >
                   <span className="text-[10px] font-mono tracking-widest text-slate mb-1 flex items-center gap-1 uppercase">
@@ -174,7 +175,7 @@ export function ArticleView({ article }: ArticleViewProps) {
               {/* Next Node */}
               {article.nextSlug ? (
                 <Link 
-                  href={article.nextSlug.includes('/') ? `/${article.nextSlug}` : `/${article.category}/${article.nextSlug}`}
+                  href={href(article.nextSlug.includes('/') ? `/${article.nextSlug}` : `/${article.category}/${article.nextSlug}`)}
                   className="group flex flex-col p-5 border border-gray-100 hover:border-onyx/20 rounded-lg hover:bg-slate-50 transition-all duration-300 text-right items-end"
                 >
                   <span className="text-[10px] font-mono tracking-widest text-slate mb-1 flex items-center gap-1 uppercase">
@@ -229,7 +230,7 @@ export function ArticleView({ article }: ArticleViewProps) {
                 {/* Left (Prev) */}
                 {article.prevSlug && (
                   <Link
-                    href={article.prevSlug.includes('/') ? `/${article.prevSlug}` : `/${article.category}/${article.prevSlug}`}
+                    href={href(article.prevSlug.includes('/') ? `/${article.prevSlug}` : `/${article.category}/${article.prevSlug}`)}
                     className="absolute left-2 text-[9px] font-mono px-1.5 py-1 bg-white border border-gray-100 hover:border-onyx rounded text-slate hover:text-onyx transition-all duration-300 max-w-[70px] truncate"
                     title={article.prevSlug}
                   >
@@ -245,7 +246,7 @@ export function ArticleView({ article }: ArticleViewProps) {
                 {/* Right (Next) */}
                 {article.nextSlug && (
                   <Link
-                    href={article.nextSlug.includes('/') ? `/${article.nextSlug}` : `/${article.category}/${article.nextSlug}`}
+                    href={href(article.nextSlug.includes('/') ? `/${article.nextSlug}` : `/${article.category}/${article.nextSlug}`)}
                     className="absolute right-2 text-[9px] font-mono px-1.5 py-1 bg-white border border-gray-100 hover:border-onyx rounded text-slate hover:text-onyx transition-all duration-300 max-w-[70px] truncate"
                     title={article.nextSlug}
                   >
@@ -279,7 +280,7 @@ export function ArticleView({ article }: ArticleViewProps) {
                     return (
                       <Link
                         key={relArt.slug}
-                        href={`/${relArt.category}/${relArt.slug}`}
+                        href={href(`/${relArt.category}/${relArt.slug}`)}
                         className="block group p-3 border border-transparent hover:border-gray-100 hover:bg-slate-50 transition-all duration-300 rounded"
                       >
                         <p className="text-[9px] font-mono text-slate uppercase">{relArt.category.replace('-', ' ')}</p>
