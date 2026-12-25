@@ -10,12 +10,13 @@ interface FadeInProps {
   direction?: 'up' | 'down' | 'left' | 'right' | 'none';
 }
 
+// Content stays visible from the first paint (and without JS); only a short slide plays.
 export function FadeIn({ children, delay = 0, className, direction = 'up' }: FadeInProps) {
   const directionOffset = {
-    up: 30,
-    down: -30,
-    left: 30,
-    right: -30,
+    up: 12,
+    down: -12,
+    left: 12,
+    right: -12,
     none: 0,
   };
 
@@ -24,10 +25,10 @@ export function FadeIn({ children, delay = 0, className, direction = 'up' }: Fad
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: initialY, x: initialX }}
-      whileInView={{ opacity: 1, y: 0, x: 0 }}
+      initial={{ y: initialY, x: initialX }}
+      whileInView={{ y: 0, x: 0 }}
       viewport={{ once: true, margin: '-10%' }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay }}
       className={className}
     >
       {children}

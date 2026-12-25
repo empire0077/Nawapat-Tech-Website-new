@@ -1,181 +1,235 @@
 'use client';
 
-import { FadeIn } from '@/components/FadeIn';
-import { Parallax } from '@/components/Parallax';
-import { DataNodes } from '@/components/DataNodes';
-import { BookOpen, BrainCircuit, Activity, Network, Layers, GraduationCap } from 'lucide-react';
+import { Fragment } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, CalendarDays, Mail } from 'lucide-react';
+import { FadeIn } from '@/components/FadeIn';
+import { AdvisoryContact } from '@/components/AdvisoryContact';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { architect, architectText } from '@/lib/architect';
+import { BOOKING_URL, mailtoLink } from '@/lib/contact';
+
+const SECTION_X = 'px-6 md:px-16 lg:px-24';
+const SECTION_Y = 'py-20 md:py-32';
 
 export function ArchitectPage() {
+  const { lang, t, href } = useLanguage();
+  const copy = architectText[lang];
+  // Tight tracking suits Latin display type; Thai needs its natural spacing.
+  const tight = lang === 'en' ? 'tracking-tight' : '';
+  const body = lang === 'th' ? 'leading-[1.75]' : 'leading-relaxed';
+
   return (
-    <main className="min-h-screen bg-white text-onyx pt-24 pb-20 overflow-hidden selection:bg-navy selection:text-white">
-      {/* Background grid overlay */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03] blueprint-grid z-0" />
-      
-      {/* SECTION 1: Executive Hero */}
-      <section className="relative z-10 pt-20 pb-32 px-8 md:px-16 lg:px-24 max-w-screen-2xl mx-auto">
-        <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
-          <div className="flex-1 w-full order-2 lg:order-1">
-            <FadeIn>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-onyx mb-4">
-                Dr. Nawapat Thamchob
-              </h1>
-              <h2 className="text-xl md:text-2xl text-slate mb-8 tracking-wide">
-                Senior Enterprise Architect & AI Strategist
-              </h2>
-            </FadeIn>
-            <FadeIn delay={0.1}>
-              <p className="text-base md:text-lg text-slate leading-relaxed mb-10 max-w-xl border-l-2 border-gray-100 pl-6">
-                &quot;เชื่อมโยงมิติของเทคโนโลยี ธุรกิจ และการสื่อสาร เพื่อสถาปนาระบบนิเวศดิจิทัลระดับองค์กร&quot;
-              </p>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 text-sm font-medium text-slate/80 tracking-wide">
-                <div className="flex items-center space-x-2">
-                  <GraduationCap className="w-4 h-4 text-onyx" />
-                  <span>Ph.D. in Communication Arts</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <BookOpen className="w-4 h-4 text-onyx" />
-                  <span>MBA in Marketing</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Layers className="w-4 h-4 text-onyx" />
-                  <span>B.B.A. in Computer & Finance</span>
-                </div>
-              </div>
-            </FadeIn>
+    <main className="relative bg-white text-onyx pt-24 overflow-x-clip">
+      {/* HERO: the portrait sketch drawn straight onto the blueprint grid */}
+      <section className={`relative ${SECTION_X} pt-12 md:pt-20 pb-20 md:pb-28`}>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 blueprint-grid opacity-[0.05] pointer-events-none [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+        />
+        <div className="relative max-w-screen-2xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-7">
+            <h1 className={`text-[clamp(2.5rem,5.2vw,4.25rem)] leading-[1.05] font-medium ${tight} text-onyx`}>
+              {/* Keep each name part whole: Thai has no spaces inside words, so a browser may split a surname. */}
+              {architect.name[lang].split(' ').map((part, i) => (
+                <Fragment key={part}>
+                  {i > 0 && ' '}
+                  <span className="whitespace-nowrap">{part}</span>
+                </Fragment>
+              ))}
+            </h1>
+            <p className="mt-4 text-lg md:text-xl text-slate">{architect.role[lang]}</p>
+
+            <p className={`mt-10 max-w-[34ch] text-2xl md:text-[1.75rem] font-light text-onyx ${body} [text-wrap:balance]`}>
+              “{architect.thesis[lang]}”
+            </p>
+
+            <div className="mt-10 flex flex-col sm:flex-row gap-3">
+              {BOOKING_URL && (
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-3 px-7 py-4 bg-onyx text-white text-sm font-medium hover:bg-navy transition-colors"
+                >
+                  <CalendarDays className="w-4 h-4" aria-hidden="true" />
+                  {copy.book}
+                </a>
+              )}
+              <a
+                href={mailtoLink(t.advisory.emailSubject, t.advisory.emailBody)}
+                className="inline-flex items-center justify-center gap-3 px-7 py-4 border border-onyx/25 text-onyx text-sm font-medium hover:border-onyx transition-colors"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                {copy.email}
+              </a>
+            </div>
+
+            <ul className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-sm text-slate tabular-nums">
+              {architect.proof[lang].map((item) => (
+                <li key={item} className="sm:before:content-['·'] sm:before:mr-6 sm:before:text-gray-300 sm:first:before:content-none">
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <dl className="mt-10 pt-8 border-t border-gray-200 grid gap-3 max-w-xl">
+              <dt className="text-sm text-slate">{copy.credentials}</dt>
+              {architect.credentials.map((c) => (
+                <dd key={c.degree.en} className="text-base text-onyx">
+                  {c.degree[lang]}
+                  {(c.institution || c.year) && (
+                    <span className="text-slate">
+                      {' · '}
+                      {[c.institution?.[lang], c.year].filter(Boolean).join(' · ')}
+                    </span>
+                  )}
+                </dd>
+              ))}
+            </dl>
           </div>
-          <div className="flex-1 w-full order-1 lg:order-2 flex justify-center lg:justify-end relative">
-            <FadeIn delay={0.3} direction="left" className="w-full max-w-md">
-               <div className="relative w-full aspect-[4/5] bg-slate-50 rounded-lg border border-gray-100 shadow-sm overflow-hidden group flex items-center justify-center">
-                  <DataNodes />
-                  <Image 
-                    src="/Em11.jpg" 
-                    alt="Dr. Nawapat Thamchob" 
-                    fill
-                    priority
-                    className="object-cover rounded-lg z-20" 
-                    referrerPolicy="no-referrer"
-                  />
-                  <span className="text-slate/40 text-sm tracking-widest font-mono uppercase z-10">Portrait Placeholder</span>
-               </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
 
-      {/* SECTION 2: Enterprise Transformations */}
-      <section className="py-32 px-8 md:px-16 lg:px-24 bg-slate-50 border-y border-gray-100 relative z-10">
-        <div className="max-w-screen-2xl mx-auto">
-          <Parallax offset={15}>
-            <FadeIn>
-              <h2 className="text-3xl font-medium tracking-tight mb-16 text-onyx">Enterprise Transformations</h2>
-            </FadeIn>
-          </Parallax>
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-            <FadeIn delay={0.1} className="h-full">
-              <div className="h-full bg-white p-10 md:p-12 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 ease-out group relative flex flex-col">
-                <div className="w-10 h-10 flex items-center justify-center mb-8 border border-gray-100 bg-slate-50 group-hover:border-onyx/20 transition-colors duration-300">
-                  <Activity className="w-4 h-4 text-slate group-hover:text-onyx transition-colors duration-300" />
-                </div>
-                <h3 className="text-xl font-medium mb-4 text-onyx tracking-tight">RPA Center of Excellence</h3>
-                <p className="text-slate text-sm leading-relaxed flex-grow">วางแผนแม่บทและสร้างระบบอัตโนมัติกว่า 20 ระบบ ลดภาระงานกว่า 300 ชั่วโมง/ปี</p>
-              </div>
-            </FadeIn>
-            
-            <FadeIn delay={0.2} className="h-full">
-              <div className="h-full bg-white p-10 md:p-12 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 ease-out group relative flex flex-col">
-                <div className="w-10 h-10 flex items-center justify-center mb-8 border border-gray-100 bg-slate-50 group-hover:border-onyx/20 transition-colors duration-300">
-                  <BrainCircuit className="w-4 h-4 text-slate group-hover:text-onyx transition-colors duration-300" />
-                </div>
-                <h3 className="text-xl font-medium mb-4 text-onyx tracking-tight">AI Prompt Management</h3>
-                <p className="text-slate text-sm leading-relaxed flex-grow">พัฒนาแพลตฟอร์มคลังองค์ความรู้ Prompt ส่วนกลางระดับองค์กร</p>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.3} className="h-full">
-              <div className="h-full bg-white p-10 md:p-12 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 ease-out group relative flex flex-col">
-                <div className="w-10 h-10 flex items-center justify-center mb-8 border border-gray-100 bg-slate-50 group-hover:border-onyx/20 transition-colors duration-300">
-                  <Network className="w-4 h-4 text-slate group-hover:text-onyx transition-colors duration-300" />
-                </div>
-                <h3 className="text-xl font-medium mb-4 text-onyx tracking-tight">SCADA & SAP Automation</h3>
-                <p className="text-slate text-sm leading-relaxed flex-grow">วางสถาปัตยกรรมท่อส่งข้อมูล SCADA อัตโนมัติและระบบ SAP แบบบูรณาการ</p>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.4} className="h-full">
-              <div className="h-full bg-white p-10 md:p-12 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 ease-out group relative flex flex-col">
-                <div className="w-10 h-10 flex items-center justify-center mb-8 border border-gray-100 bg-slate-50 group-hover:border-onyx/20 transition-colors duration-300">
-                  <Layers className="w-4 h-4 text-slate group-hover:text-onyx transition-colors duration-300" />
-                </div>
-                <h3 className="text-xl font-medium mb-4 text-onyx tracking-tight">Competency 360 System</h3>
-                <p className="text-slate text-sm leading-relaxed flex-grow">พัฒนาระบบประเมินสมรรถนะองค์กรดิจิทัล 100% ลดเวลาจาก 2 สัปดาห์เหลือ 2 วัน</p>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: Thought Leadership & Publications */}
-      <section className="py-32 px-8 md:px-16 lg:px-24 bg-white relative z-10 border-b border-gray-100">
-        <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-16 md:gap-24">
-          <div className="md:w-1/3">
-            <Parallax offset={10}>
-              <FadeIn>
-                <h2 className="text-3xl font-medium tracking-tight text-onyx mb-6">Thought Leadership & Publications</h2>
-                <div className="w-12 h-1 bg-onyx/10 mb-8" />
-              </FadeIn>
-            </Parallax>
-          </div>
-          <div className="md:w-2/3">
-            <div className="flex flex-col space-y-12">
-              <FadeIn delay={0.1}>
-                <div className="relative pl-8 md:pl-12 border-l border-gray-100">
-                  <div className="absolute top-0 left-0 -translate-x-1/2 w-3 h-3 bg-white border-2 border-onyx rounded-full" />
-                  <span className="text-xs font-mono text-slate uppercase tracking-widest block mb-2">Book Publication</span>
-                  <h3 className="text-lg font-medium text-onyx mb-2">The Practical Guide to Building AI within Business Process</h3>
-                  <p className="text-slate text-sm">ประยุกต์ใช้กรอบการทำงาน 5 มิติ</p>
-                </div>
-              </FadeIn>
-              
-              <FadeIn delay={0.2}>
-                <div className="relative pl-8 md:pl-12 border-l border-gray-100">
-                  <div className="absolute top-0 left-0 -translate-x-1/2 w-3 h-3 bg-white border-2 border-onyx/30 rounded-full" />
-                  <span className="text-xs font-mono text-slate uppercase tracking-widest block mb-2">Research Article</span>
-                  <h3 className="text-lg font-medium text-onyx mb-2">การเปลี่ยนเป็นทำงานแบบดิจิทัลด้วยเทคโนโลยี RPA</h3>
-                  <p className="text-slate text-sm">PEACON & Innovation</p>
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={0.3}>
-                <div className="relative pl-8 md:pl-12 border-l border-gray-100">
-                  <div className="absolute top-0 left-0 -translate-x-1/2 w-3 h-3 bg-white border-2 border-onyx/30 rounded-full" />
-                  <span className="text-xs font-mono text-slate uppercase tracking-widest block mb-2">Research Article</span>
-                  <h3 className="text-lg font-medium text-onyx mb-2">Determining Distribution Centers Locations Using Weighted K-Means Clustering</h3>
-                </div>
-              </FadeIn>
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            {/* multiply lets the grid show through the sketch's white ground; the gradient fades its base */}
+            <div className="relative w-[260px] sm:w-[300px] lg:w-full lg:max-w-[420px]">
+              <Image
+                src="/Em11.jpg"
+                alt={architect.name[lang]}
+                width={900}
+                height={1350}
+                priority
+                sizes="(min-width: 1024px) 420px, 300px"
+                className="w-full h-auto mix-blend-multiply"
+              />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-b from-transparent to-white" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: Capacity Building */}
-      <section className="py-32 px-8 md:px-16 lg:px-24 bg-slate-50 relative z-10 overflow-hidden flex flex-col items-center justify-center min-h-[50vh]">
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <Parallax offset={15}>
-            <FadeIn>
-              <h2 className="text-2xl md:text-3xl font-medium tracking-tight mb-8 text-onyx">
-                Advanced Specialized Courses<br/>
-                <span className="text-xl text-slate font-normal mt-2 block">(หลักสูตรเฉพาะทางขั้นสูง)</span>
-              </h2>
-            </FadeIn>
-          </Parallax>
-          <FadeIn delay={0.1}>
-            <p className="text-base md:text-lg text-slate leading-relaxed">
-              ผู้ออกแบบและบรรยายหลักสูตรเฉพาะทางขั้นสูงด้าน Artificial Intelligence (มากกว่า 50 รุ่น) และ Automation (มากกว่า 40 รุ่น) ขับเคลื่อนศักยภาพบุคลากรระดับประเทศ
-            </p>
+      {/* TRANSFORMATIONS: a schedule of programmes and outcomes */}
+      <section className={`${SECTION_Y} ${SECTION_X} bg-slate-50 border-y border-gray-200`}>
+        <div className="max-w-screen-2xl mx-auto">
+          <FadeIn className="max-w-2xl">
+            <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium ${tight}`}>{copy.transformations}</h2>
+            <p className={`mt-4 text-base md:text-lg text-slate ${body}`}>{copy.transformationsIntro}</p>
           </FadeIn>
+
+          <div className="mt-14">
+            <div className="hidden md:grid grid-cols-12 gap-8 pb-4 text-sm text-slate">
+              <span className="col-span-4">{copy.colInitiative}</span>
+              <span className="col-span-5">{copy.colScope}</span>
+              <span className="col-span-3 text-right">{copy.colResult}</span>
+            </div>
+            <ol>
+              {architect.transformations.map((item) => (
+                <li key={item.title} className="grid md:grid-cols-12 gap-3 md:gap-8 py-8 border-t border-gray-300">
+                  <div className="md:col-span-4">
+                    <h3 className="text-xl font-medium tracking-tight">{item.title}</h3>
+                    <p className="mt-1 text-sm text-slate">{item.plain[lang]}</p>
+                    {(item.org || item.year) && (
+                      <p className="mt-1 text-sm text-slate">
+                        {[item.org?.[lang], item.year].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                  <p className={`md:col-span-5 text-base text-onyx/90 ${body}`}>{item.scope[lang]}</p>
+                  <div className="md:col-span-3 md:text-right">
+                    <p className="text-3xl md:text-4xl font-medium tabular-nums tracking-tight text-navy">
+                      {item.result[lang]}
+                    </p>
+                    {item.resultNote && <p className="mt-1 text-sm text-slate">{item.resultNote[lang]}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* PUBLICATIONS: sticky heading, one continuous timeline */}
+      <section className={`${SECTION_Y} ${SECTION_X}`}>
+        <div className="max-w-screen-2xl mx-auto grid md:grid-cols-12 gap-12 md:gap-16">
+          <div className="md:col-span-4">
+            <div className="md:sticky md:top-32">
+              <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium ${tight}`}>{copy.publications}</h2>
+              <p className={`mt-4 text-base md:text-lg text-slate ${body}`}>{copy.publicationsIntro}</p>
+            </div>
+          </div>
+
+          <ol className="md:col-span-8 border-l border-gray-300">
+            {architect.publications.map((pub, i) => (
+              <li key={pub.title} className="pl-8 md:pl-12 py-10 first:pt-0 last:pb-0 border-t border-gray-200 first:border-t-0">
+                <FadeIn delay={i * 0.06} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-8 md:-left-12 top-1.5 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-navy ring-4 ring-white"
+                  />
+                  <p className="text-sm text-slate">
+                    {[copy.kind[pub.kind], pub.venue, pub.year].filter(Boolean).join(' · ')}
+                  </p>
+                  <h3
+                    lang={pub.titleLang}
+                    className={`mt-2 font-medium text-onyx [text-wrap:balance] ${
+                      pub.kind === 'book' ? 'text-2xl md:text-3xl leading-snug' : 'text-xl leading-snug'
+                    }`}
+                  >
+                    {pub.title}
+                  </h3>
+                  {pub.summary && <p className={`mt-2 text-base text-slate ${body}`}>{pub.summary[lang]}</p>}
+                  {pub.href && (
+                    <Link
+                      href={href(pub.href)}
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-navy underline underline-offset-4 decoration-navy/30 hover:decoration-navy"
+                    >
+                      {copy.read}
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                  )}
+                </FadeIn>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* COURSES: the strongest proof, given room */}
+      <section className={`${SECTION_Y} ${SECTION_X} bg-slate-50 border-y border-gray-200`}>
+        <div className="max-w-screen-2xl mx-auto grid md:grid-cols-12 gap-12 md:gap-16 items-end">
+          <FadeIn className="md:col-span-5">
+            <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium ${tight}`}>{copy.courses}</h2>
+            <p className={`mt-4 max-w-prose text-base md:text-lg text-slate ${body}`}>{copy.coursesBody}</p>
+          </FadeIn>
+          <div className="md:col-span-7 grid grid-cols-2 gap-8">
+            {[
+              { value: architect.courses.ai, label: copy.aiCohorts },
+              { value: architect.courses.automation, label: copy.automationCohorts },
+            ].map((s) => (
+              <div key={s.label} className="border-t border-onyx pt-6">
+                <p className="text-6xl md:text-7xl font-light tabular-nums tracking-tight text-onyx">{s.value}</p>
+                <p className="mt-2 text-base text-slate">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CLOSING: the next step */}
+      <section className={`${SECTION_Y} ${SECTION_X}`}>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium ${tight} [text-wrap:balance]`}>
+            {copy.ctaTitle}
+          </h2>
+          <p className={`mt-4 mb-12 text-base md:text-lg text-slate ${body} [text-wrap:balance]`}>{copy.ctaBody}</p>
+          <AdvisoryContact />
+          <Link
+            href={href('/#knowledge-network')}
+            className="mt-10 inline-flex items-center gap-2 text-sm text-slate hover:text-onyx underline underline-offset-4 decoration-gray-300"
+          >
+            {t.nav.frameworks}
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </main>

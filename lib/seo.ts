@@ -16,12 +16,12 @@ export const siteText = {
       'Background, research and enterprise transformation work of Dr. Nawapat Thamchob, Enterprise Architect and AI Strategist.',
   },
   th: {
-    title: 'ดร. นวพรรษ ธรรมชอบ | กลยุทธ์ AI | สถาปัตยกรรมองค์กร',
+    title: 'ดร. นวภัทร์ ธรรมชอบ | กลยุทธ์ AI | สถาปัตยกรรมองค์กร',
     description:
-      'ดร. นวพรรษ ธรรมชอบ สถาปนิกองค์กร (Enterprise Architect) ผู้เชี่ยวชาญด้านสถาปัตยกรรม AI สถาปัตยกรรมระดับองค์กร การเปลี่ยนผ่านสู่ดิจิทัล และระบบองค์กรอัจฉริยะ',
-    architectTitle: 'สถาปนิก | ดร. นวพรรษ ธรรมชอบ',
+      'ดร. นวภัทร์ ธรรมชอบ สถาปนิกองค์กร (Enterprise Architect) ผู้เชี่ยวชาญด้านสถาปัตยกรรม AI สถาปัตยกรรมระดับองค์กร การเปลี่ยนผ่านสู่ดิจิทัล และระบบองค์กรอัจฉริยะ',
+    architectTitle: 'สถาปนิก | ดร. นวภัทร์ ธรรมชอบ',
     architectDescription:
-      'ประวัติ งานวิจัย และผลงานการเปลี่ยนผ่านองค์กรของ ดร. นวพรรษ ธรรมชอบ สถาปนิกองค์กรและนักวางกลยุทธ์ AI',
+      'ประวัติ งานวิจัย และผลงานการเปลี่ยนผ่านองค์กรของ ดร. นวภัทร์ ธรรมชอบ สถาปนิกองค์กรและนักวางกลยุทธ์ AI',
   },
 } as const;
 
@@ -56,7 +56,7 @@ export function buildMetadata({ lang, path, title, description, type = 'website'
       description,
       locale: lang === 'th' ? 'th_TH' : 'en_US',
       alternateLocale: lang === 'th' ? 'en_US' : 'th_TH',
-      images: [{ url: OG_IMAGE, alt: lang === 'th' ? 'ดร. นวพรรษ ธรรมชอบ' : 'Dr. Nawapat Thamchob' }],
+      images: [{ url: OG_IMAGE, alt: lang === 'th' ? 'ดร. นวภัทร์ ธรรมชอบ' : 'Dr. Nawapat Thamchob' }],
     },
     twitter: {
       card: 'summary_large_image',

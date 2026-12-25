@@ -72,7 +72,7 @@ export const articles: Article[] = [
     ],
     nextSlug: 'application',
     nextTitle: { en: 'Application Architecture', th: 'สถาปัตยกรรมแอปพลิเคชัน' },
-    prevSlug: 'enterprise-intelligence',
+    prevSlug: 'frameworks/enterprise-intelligence',
     prevTitle: { en: 'Enterprise Intelligence Model', th: 'ตัวแบบความชาญฉลาดองค์กร' },
     relatedSlugs: ['application', 'data', 'ai-architecture']
   },
@@ -338,7 +338,7 @@ export const articles: Article[] = [
     ],
     nextSlug: 'agentic-ai',
     nextTitle: { en: 'Agentic AI', th: 'ระบบตัวแทนอัจฉริยะ' },
-    prevSlug: 'ai-architecture',
+    prevSlug: 'enterprise-architecture/ai-architecture',
     prevTitle: { en: 'AI Architecture', th: 'สถาปัตยกรรมปัญญาประดิษฐ์' },
     relatedSlugs: ['ai-architecture', 'agentic-ai', 'ai-automation']
   },
@@ -1034,7 +1034,7 @@ export const articles: Article[] = [
     sectionsTh: [
       {
         heading: 'พิมพ์เขียวประเมินองค์รวมระดับเอ็นเตอร์ไพรส์',
-        body: '5-Dimension Framework เป็นกรอบระเบียบวิธีการประเมินความสามารถระดับสูงที่เป็นสิทธิ์เฉพาะของดร. นวพรรษ ธรรมชอบ ออกแบบมาเพื่อวัดระดับเสถียรภาพและตรวจสอบความเหมาะสมก่อนตัดจ้างหรืองบประมาณลงมือเชิงลึก',
+        body: '5-Dimension Framework เป็นกรอบระเบียบวิธีการประเมินความสามารถระดับสูงที่เป็นสิทธิ์เฉพาะของดร. นวภัทร์ ธรรมชอบ ออกแบบมาเพื่อวัดระดับเสถียรภาพและตรวจสอบความเหมาะสมก่อนตัดจ้างหรืองบประมาณลงมือเชิงลึก',
         bullets: [
           'ความพร้อมทางเทคโนโลยี (Technical Feasibility): การสืบสวนท่อข้อมูล ขนาดคลาวด์เซิร์ฟเวอร์ และสถาปัตยกรรมเดิมว่าทนทานต่อโหลดงานใหม่ได้หรือไม่',
           'ความสอดคล้องทางกลยุทธ์ (Strategic Alignment): การยืนยันเป้าหมายว่าเงินลงทุนไอทีจะช่วยเร่งรายได้หรือเพิ่มขีดความสามารถทางการตลาดเชิงรุก',
@@ -1230,7 +1230,7 @@ export const articles: Article[] = [
         body: 'การใช้แผนผังระดับความชาญฉลาดนี้ จะช่วยให้บอร์ดผู้บริหารและวิศวกรอาวุโสมองเห็นทิศทางภาพจริงตรงกัน และวางกำหนดแผนงานยุทธศาสตร์ไอทีระยะยาวได้อย่างเป็นรูปธรรมโดยไม่สะดุดล้มระหว่างกลางทาง'
       }
     ],
-    nextSlug: 'business',
+    nextSlug: 'enterprise-architecture/business',
     nextTitle: { en: 'Business Architecture', th: 'สถาปัตยกรรมธุรกิจ' },
     prevSlug: 'enterprise-ai',
     prevTitle: { en: 'Enterprise AI Lifecycle', th: 'วงจรชีวิตปัญญาประดิษฐ์องค์กร' },
