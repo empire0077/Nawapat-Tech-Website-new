@@ -28,10 +28,16 @@ export function ArticleView({ article }: ArticleViewProps) {
   const sections = lang === 'th' ? article.sectionsTh : article.sectionsEn;
   const subCategory = lang === 'th' ? article.subCategory.th : article.subCategory.en;
 
-  // Let's find related articles to show in the sidebar/footer
-  const relatedArticles = articles.filter(art => 
-    article.relatedSlugs.includes(art.slug)
-  );
+  // Related articles: a slug can exist in two categories (e.g. enterprise-ai),
+  // so take one match per slug, preferring this article's own category.
+  // "category/slug" entries are matched exactly.
+  const relatedArticles = article.relatedSlugs
+    .map((ref) => {
+      if (ref.includes('/')) return articles.find((a) => `${a.category}/${a.slug}` === ref);
+      const matches = articles.filter((a) => a.slug === ref);
+      return matches.find((a) => a.category === article.category) ?? matches[0];
+    })
+    .filter((a): a is (typeof articles)[number] => Boolean(a));
 
   return (
     <main className="min-h-screen bg-white text-onyx pt-28 pb-24 selection:bg-navy selection:text-white relative">

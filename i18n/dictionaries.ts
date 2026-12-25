@@ -1,6 +1,7 @@
 export const dictionaries = {
   en: {
     nav: {
+      architect: 'The Architect',
       philosophy: 'Philosophy',
       frameworks: 'Frameworks',
       labs: 'Labs',
@@ -60,6 +61,7 @@ export const dictionaries = {
   },
   th: {
     nav: {
+      architect: 'สถาปนิก',
       philosophy: 'ปรัชญา',
       frameworks: 'โครงสร้างกลยุทธ์',
       labs: 'ห้องปฏิบัติการ',
@@ -108,7 +110,7 @@ export const dictionaries = {
       title: 'พร้อมที่จะเปลี่ยนผ่านจากระบบเก่า สู่สินทรัพย์ที่มีชีวิตแล้วหรือยัง?',
       cta: 'เริ่มต้นการสนทนาเพื่อให้คำปรึกษา',
       emailSubject: 'ขอคำปรึกษา: สถาปัตยกรรมองค์กรและ AI',
-      emailBody: 'เรียน ดร. นวพรรษ\n\nองค์กร:\nตำแหน่ง:\nเรื่องที่ต้องการปรึกษา:\n\nขอบคุณครับ/ค่ะ',
+      emailBody: 'เรียน ดร. นวภัทร์\n\nองค์กร:\nตำแหน่ง:\nเรื่องที่ต้องการปรึกษา:\n\nขอบคุณครับ/ค่ะ',
       orEmail: 'หรือส่งอีเมลโดยตรง',
       copy: 'คัดลอกอีเมล',
       copied: 'คัดลอกแล้ว',

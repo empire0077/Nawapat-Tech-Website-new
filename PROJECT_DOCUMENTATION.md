@@ -17,7 +17,7 @@
 ## 1. แนวคิดและสถาปัตยกรรมหลักของเว็บไซต์ (Website Concept)
 
 ### 1.1 วิสัยทัศน์และการวางตำแหน่งแบรนด์ (Core Positioning)
-เว็บไซต์ **Nawapat Tech (`https://nawapat.tech`)** เป็นแพลตฟอร์มองค์ความรู้และตัวตนเชิงวิชาชีพของ **Dr. Nawapat Thamchob (ดร. นวพรรษ ธรรมชอบ)** ในฐานะ **Senior Enterprise Architect & AI Strategist**
+เว็บไซต์ **Nawapat Tech (`https://nawapat.tech`)** เป็นแพลตฟอร์มองค์ความรู้และตัวตนเชิงวิชาชีพของ **Dr. Nawapat Thamchob (ดร. นวภัทร์ ธรรมชอบ)** ในฐานะ **Senior Enterprise Architect & AI Strategist**
 
 แนวคิดหลักที่ขับเคลื่อนทุกหน้าของเว็บไซต์คือการเปลี่ยนผ่านกระบวนทัศน์ทางเทคโนโลยีองค์กร:
 > **"Stop Building Rigid Tracks. Start Building Living Ecosystems."**

@@ -1,6 +1,6 @@
 # Nawapat Tech
 
-Personal website and knowledge network of **Dr. Nawapat Thamchob** (ดร. นวพรรษ ธรรมชอบ), Enterprise Architect and AI Strategist. Live at [nawapat.tech](https://nawapat.tech).
+Personal website and knowledge network of **Dr. Nawapat Thamchob** (ดร. นวภัทร์ ธรรมชอบ), Enterprise Architect and AI Strategist. Live at [nawapat.tech](https://nawapat.tech).
 
 The site presents a point of view ("stop building rigid tracks, start building living ecosystems") and a connected set of articles across four areas:
 

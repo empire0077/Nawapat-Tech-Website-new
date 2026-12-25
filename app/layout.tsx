@@ -5,6 +5,7 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 import { SITE_URL } from "@/i18n/locale";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -38,11 +39,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // Thai pages get lang="th" written into their HTML by scripts/postbuild.mjs.
     <html lang="en" className={`${plexSans.variable} ${plexThai.variable} ${plexMono.variable}`}>
       <body className="antialiased">
-        <LanguageProvider>
-          <Navbar />
-          {children}
-          <Footer />
-        </LanguageProvider>
+        <MotionProvider>
+          <LanguageProvider>
+            <Navbar />
+            {children}
+            <Footer />
+          </LanguageProvider>
+        </MotionProvider>
         <Analytics />
       </body>
     </html>
