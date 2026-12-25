@@ -10,3 +10,6 @@ export const BOOKING_URL = 'https://calendar.app.google/7gyHHBAhD5mDEjr27';
 export function mailtoLink(subject: string, body: string): string {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+/** Public profile, linked from the footer and listed as sameAs in the Person schema. */
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/nawapat-thamchob/';

@@ -1250,3 +1250,20 @@ export function getArticle(category: string, slug: string): Article | undefined 
 export function getAllArticles(): Article[] {
   return articles;
 }
+
+/*
+ * Publication dates, from git history: all articles went live together on
+ * 2026-07-10 (commit e4b3e0b). Record an article here when its content changes.
+ */
+const FIRST_PUBLISHED = '2026-07-10';
+const CONTENT_UPDATED: Record<string, string> = {
+  'digital-transformation/scada': '2026-12-25', // duplicate Thai section removed from the English text
+  'frameworks/5-dimension': '2026-12-25', // author's Thai name corrected
+};
+
+export function articleDates(article: Article): { published: string; modified: string } {
+  return {
+    published: FIRST_PUBLISHED,
+    modified: CONTENT_UPDATED[`${article.category}/${article.slug}`] ?? FIRST_PUBLISHED,
+  };
+}

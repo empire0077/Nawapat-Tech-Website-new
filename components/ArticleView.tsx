@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { Article, articles } from '@/lib/articles';
+import { Article, articles, articleDates } from '@/lib/articles';
 import { articleSchema, jsonLd } from '@/lib/schema';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
@@ -21,6 +21,10 @@ export function ArticleView({ article }: ArticleViewProps) {
 
   const title = lang === 'th' ? article.titleTh : article.titleEn;
   const excerpt = lang === 'th' ? article.excerptTh : article.excerptEn;
+  const dates = articleDates(article);
+  // UTC so the server-rendered and hydrated dates always match; th-TH gives Buddhist-era years.
+  const fmt = (iso: string) =>
+    new Intl.DateTimeFormat(lang === 'th' ? 'th-TH' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
   const sections = lang === 'th' ? article.sectionsTh : article.sectionsEn;
   const subCategory = lang === 'th' ? article.subCategory.th : article.subCategory.en;
 
@@ -71,6 +75,16 @@ export function ArticleView({ article }: ArticleViewProps) {
               </h1>
               <p className={`text-lg md:text-xl text-slate font-light ${body}`}>
                 {excerpt}
+              </p>
+              <p className="text-sm text-slate">
+                {lang === 'th' ? 'เผยแพร่ ' : 'Published '}
+                <time dateTime={dates.published}>{fmt(dates.published)}</time>
+                {dates.modified !== dates.published && (
+                  <>
+                    {lang === 'th' ? ' · ปรับปรุง ' : ' · Updated '}
+                    <time dateTime={dates.modified}>{fmt(dates.modified)}</time>
+                  </>
+                )}
               </p>
             </header>
 
