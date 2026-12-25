@@ -48,6 +48,13 @@ export const dictionaries = {
     advisory: {
       title: 'Ready to transition from Legacy to Living Asset?',
       cta: 'Initiate Advisory Dialogue',
+      emailSubject: 'Advisory inquiry: Enterprise Architecture & AI',
+      emailBody: 'Dear Dr. Nawapat,\n\nOrganization:\nRole:\nWhat we would like to discuss:\n\nThank you,',
+      orEmail: 'Or email directly',
+      copy: 'Copy email',
+      copied: 'Copied',
+      book: 'Book a call',
+      bookNote: 'Pick a time that suits you',
       rights: 'All rights reserved.',
     }
   },
@@ -100,6 +107,13 @@ export const dictionaries = {
     advisory: {
       title: 'พร้อมที่จะเปลี่ยนผ่านจากระบบเก่า สู่สินทรัพย์ที่มีชีวิตแล้วหรือยัง?',
       cta: 'เริ่มต้นการสนทนาเพื่อให้คำปรึกษา',
+      emailSubject: 'ขอคำปรึกษา: สถาปัตยกรรมองค์กรและ AI',
+      emailBody: 'เรียน ดร. นวพรรษ\n\nองค์กร:\nตำแหน่ง:\nเรื่องที่ต้องการปรึกษา:\n\nขอบคุณครับ/ค่ะ',
+      orEmail: 'หรือส่งอีเมลโดยตรง',
+      copy: 'คัดลอกอีเมล',
+      copied: 'คัดลอกแล้ว',
+      book: 'นัดเวลาคุย',
+      bookNote: 'เลือกเวลาที่สะดวกได้เลย',
       rights: 'สงวนลิขสิทธิ์',
     }
   }
