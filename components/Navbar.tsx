@@ -6,26 +6,48 @@ import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { stripLocale } from '@/i18n/locale';
 import { Logo } from './Logo';
+import { SECTION_X, CONTAINER } from '@/lib/layout';
 
 export function Navbar() {
   const { t, lang, setLang, href } = useLanguage();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const onArchitect = stripLocale(pathname || '/') === '/architect';
+  const route = stripLocale(pathname || '/');
+  const onHome = route === '/';
+  const onArchitect = route === '/architect';
+  // Article routes look like /<category>/<slug>; they belong to the knowledge network.
+  const onArticle = !onHome && !onArchitect && route.split('/').filter(Boolean).length === 2;
+  const [section, setSection] = useState<string | null>(null);
 
   // Close the mobile menu after navigating.
   useEffect(() => setOpen(false), [pathname]);
 
+  // On the home page, mark the section currently in view.
+  useEffect(() => {
+    if (!onHome) { setSection(null); return; }
+    const ids = ['paradigm', 'knowledge-network', 'showcase', 'advisory'];
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) setSection(visible[0].target.id);
+      },
+      { rootMargin: '-40% 0px -50% 0px', threshold: [0, 0.25, 0.5] }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [onHome]);
+
   const links = [
     { path: '/architect', label: t.nav.architect, active: onArchitect },
-    { path: '/#paradigm', label: t.nav.philosophy },
-    { path: '/#knowledge-network', label: t.nav.frameworks },
-    { path: '/#showcase', label: t.nav.labs },
-    { path: '/#advisory', label: t.nav.advisory },
+    { path: '/#paradigm', label: t.nav.philosophy, active: section === 'paradigm' },
+    { path: '/#knowledge-network', label: t.nav.frameworks, active: onArticle || section === 'knowledge-network' },
+    { path: '/#showcase', label: t.nav.labs, active: section === 'showcase' },
+    { path: '/#advisory', label: t.nav.advisory, active: section === 'advisory' },
   ];
 
   const langSwitch = (
-    <div className="flex items-center space-x-4 text-xs tracking-widest">
+    <div className="flex items-center space-x-4 text-xs tracking-widest" role="group" aria-label="Language">
       <button onClick={() => setLang('th')} className={`var-font-anim ${lang === 'th' ? 'text-onyx font-semibold' : 'text-slate hover:text-onyx'}`}>TH</button>
       <span className="text-gray-300">|</span>
       <button onClick={() => setLang('en')} className={`var-font-anim ${lang === 'en' ? 'text-onyx font-semibold' : 'text-slate hover:text-onyx'}`}>EN</button>
@@ -34,7 +56,7 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 border-b border-gray-100 transition-all duration-500">
-      <div className="max-w-screen-2xl mx-auto py-6 px-6 md:px-16 lg:px-24 flex items-center justify-between">
+      <div className={`${CONTAINER} py-6 ${SECTION_X} flex items-center justify-between`}>
         <Link href={href('/')} className="flex items-center group" aria-label="Home">
           <Logo className="text-onyx" />
         </Link>
@@ -44,8 +66,8 @@ export function Navbar() {
             <Link
               key={l.path}
               href={href(l.path)}
-              aria-current={l.active ? 'page' : undefined}
-              className={`var-font-anim ${l.active ? 'text-onyx border-b border-onyx pb-0.5' : 'text-slate hover:text-onyx'}`}
+              aria-current={l.active ? (l.path === '/architect' ? 'page' : 'location') : undefined}
+              className={`var-font-anim pb-0.5 border-b ${l.active ? 'text-onyx border-onyx' : 'text-slate border-transparent hover:text-onyx'}`}
             >
               {l.label}
             </Link>

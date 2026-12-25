@@ -2,9 +2,9 @@ export const dictionaries = {
   en: {
     nav: {
       architect: 'The Architect',
-      philosophy: 'Philosophy',
-      frameworks: 'Frameworks',
-      labs: 'Labs',
+      philosophy: 'Paradigm',
+      frameworks: 'Knowledge',
+      labs: 'Showcase',
       advisory: 'Advisory',
     },
     hero: {
@@ -58,9 +58,9 @@ export const dictionaries = {
   th: {
     nav: {
       architect: 'สถาปนิก',
-      philosophy: 'ปรัชญา',
-      frameworks: 'โครงสร้างกลยุทธ์',
-      labs: 'ห้องปฏิบัติการ',
+      philosophy: 'กระบวนทัศน์',
+      frameworks: 'องค์ความรู้',
+      labs: 'ผลงาน',
       advisory: 'ที่ปรึกษา',
     },
     hero: {

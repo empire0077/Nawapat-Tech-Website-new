@@ -9,6 +9,7 @@ import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
 import { architect } from '@/lib/architect';
 import { ContactButtons } from '@/components/AdvisoryContact';
+import { SECTION_X, CONTAINER } from '@/lib/layout';
 
 interface ArticleViewProps {
   article: Article;
@@ -51,7 +52,7 @@ export function ArticleView({ article }: ArticleViewProps) {
 
       <div className="absolute inset-0 pointer-events-none opacity-[0.01] blueprint-grid z-0" />
 
-      <div className="max-w-screen-xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
+      <div className={`${CONTAINER} ${SECTION_X} relative z-10`}>
         {/* Breadcrumb */}
         <nav aria-label={th ? 'เส้นทาง' : 'Breadcrumb'} className="mb-10 flex flex-wrap items-center gap-2 text-sm text-slate">
           <Link href={href('/')} className="hover:text-onyx transition-colors">{th ? 'หน้าแรก' : 'Home'}</Link>

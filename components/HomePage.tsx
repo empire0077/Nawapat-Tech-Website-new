@@ -3,7 +3,7 @@
 import { useLanguage } from '@/i18n/LanguageContext';
 import { absoluteUrl } from "@/i18n/locale";
 import { FadeIn } from '@/components/FadeIn';
-import { Parallax } from '@/components/Parallax';
+import { SECTION_X, SECTION_Y, CONTAINER } from '@/lib/layout';
 import { 
   ArrowRight, 
   Cpu, 
@@ -17,23 +17,19 @@ import { KnowledgeExplorer } from '@/components/KnowledgeExplorer';
 import { AdvisoryContact, BUTTON_PRIMARY, BUTTON_SECONDARY } from "@/components/AdvisoryContact";
 import { BOOKING_URL } from "@/lib/contact";
 import { architect, type Transformation } from '@/lib/architect';
-import { Bot, ClipboardCheck, Gauge, Library, type LucideIcon } from 'lucide-react';
 
 /** Home-page showcase: the projects named in architect.showcase, in that order. */
 const showcaseProjects: Transformation[] = architect.showcase
   .map((title) => architect.transformations.find((p) => p.title === title))
   .filter((p): p is Transformation => Boolean(p));
 
-const showcaseIcons: Record<string, LucideIcon> = {
-  'AI Readiness Assessment Platform': Gauge,
-  'Competency 360 System': ClipboardCheck,
-  'RPA Center of Excellence': Bot,
-  'AI Prompt Management': Library,
-};
 import { articles, generatePersonSchema } from '@/lib/articles';
 
 export function HomePage() {
   const { t, lang, href } = useLanguage();
+  const th = lang === 'th';
+  const tight = th ? '' : 'tracking-tight';
+  const body = th ? 'leading-[1.75]' : 'leading-relaxed';
 
   const absoluteArticles = articles.map(art => ({
     title: lang === 'th' ? art.titleTh : art.titleEn,
@@ -53,11 +49,11 @@ export function HomePage() {
       <div className="absolute inset-0 pointer-events-none opacity-[0.02] blueprint-grid z-0" />
 
       {/* SECTION 1: HERO */}
-      <section className="relative z-10 pt-24 pb-32 px-8 md:px-16 lg:px-24 max-w-screen-2xl mx-auto">
+      <section className={`relative z-10 pt-16 md:pt-24 pb-20 md:pb-32 ${SECTION_X} ${CONTAINER}`}>
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-8">
             <FadeIn delay={0.1}>
-              <h1 className={`text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.15] text-onyx ${lang === 'en' ? 'tracking-tight' : ''}`}>
+              <h1 className={`text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.15] text-onyx ${tight}`}>
                 {/* Keep each phrase whole so Thai never breaks mid-word; '|' allows a break with no space. */}
                 {t.hero.headlineP1.split(/( |\|)/).map((part, i) =>
                   part === ' ' ? ' ' : part === '|' ? <wbr key={i} /> : (
@@ -113,75 +109,56 @@ export function HomePage() {
       </section>
 
       {/* SECTION 2: THE PARADIGM SHIFT */}
-      <section id="paradigm" className="py-32 px-8 md:px-16 lg:px-24 bg-slate-50 border-y border-gray-100 relative z-10">
-        <div className="max-w-screen-2xl mx-auto">
-          <Parallax offset={15}>
-            <FadeIn className="max-w-3xl">
-              <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium text-onyx mb-16 ${lang === 'en' ? 'tracking-tight' : ''} [text-wrap:balance]`}>
-                {t.paradigm.title} {t.paradigm.titleSub}
-              </h2>
-            </FadeIn>
-          </Parallax>
+      <section id="paradigm" className={`${SECTION_Y} ${SECTION_X} bg-slate-50 border-y border-gray-200 relative z-10 scroll-mt-20`}>
+        <div className={CONTAINER}>
+          <FadeIn className="max-w-3xl">
+            <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium text-onyx mb-16 ${tight} [text-wrap:balance]`}>
+              {t.paradigm.title} {t.paradigm.titleSub}
+            </h2>
+          </FadeIn>
 
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            {/* The Old World */}
-            <FadeIn delay={0.1} className="space-y-8 bg-white p-10 md:p-12 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300">
-              <div className="flex items-center space-x-3 text-red-500 font-mono text-xs tracking-widest uppercase">
-                <span className="w-2 h-2 rounded-full bg-red-500" />
-                <span>{t.paradigm.oldWorld}</span>
-              </div>
-              <div className="space-y-8">
-                <div className="space-y-3">
-                  <h3 className="text-lg font-medium text-onyx flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-slate" />
-                    {t.paradigm.staticIntel}
-                  </h3>
-                  <p className="text-slate text-sm leading-relaxed font-light">
-                    {t.paradigm.staticIntelDesc}
-                  </p>
-                </div>
-                <hr className="border-gray-100" />
-                <div className="space-y-3">
-                  <h3 className="text-lg font-medium text-onyx flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-slate rotate-90" />
-                    {t.paradigm.complexTax}
-                  </h3>
-                  <p className="text-slate text-sm leading-relaxed font-light">
-                    {t.paradigm.complexTaxDesc}
-                  </p>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* The New World */}
-            <FadeIn delay={0.2} className="space-y-8 bg-white p-10 md:p-12 border border-onyx/20 shadow-md hover:shadow-lg transition-all duration-300 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-green-500/5 to-transparent pointer-events-none" />
-              <div className="flex items-center space-x-3 text-emerald-600 font-mono text-xs tracking-widest uppercase">
-                <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping" />
-                <span>{t.paradigm.newWorld}</span>
-              </div>
-              <div className="space-y-8">
-                <div className="space-y-3">
-                  <h3 className="text-lg font-medium text-onyx flex items-center gap-2">
-                    <Network className="w-4 h-4 text-emerald-600" />
-                    {t.paradigm.livingAssets}
-                  </h3>
-                  <p className="text-slate text-sm leading-relaxed font-light">
-                    {t.paradigm.livingAssetsDesc}
-                  </p>
-                </div>
-                <hr className="border-gray-100" />
-                <div className="space-y-3">
-                  <h3 className="text-lg font-medium text-onyx flex items-center gap-2">
-                    <Cpu className="w-4 h-4 text-emerald-600" />
-                    {t.paradigm.scalableJudge}
-                  </h3>
-                  <p className="text-slate text-sm leading-relaxed font-light">
-                    {t.paradigm.scalableJudgeDesc}
-                  </p>
-                </div>
-              </div>
-            </FadeIn>
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+            {[
+              {
+                key: 'old',
+                label: t.paradigm.oldWorld,
+                items: [
+                  { icon: Layers, title: t.paradigm.staticIntel, desc: t.paradigm.staticIntelDesc },
+                  { icon: TrendingUp, title: t.paradigm.complexTax, desc: t.paradigm.complexTaxDesc },
+                ],
+              },
+              {
+                key: 'new',
+                label: t.paradigm.newWorld,
+                items: [
+                  { icon: Network, title: t.paradigm.livingAssets, desc: t.paradigm.livingAssetsDesc },
+                  { icon: Cpu, title: t.paradigm.scalableJudge, desc: t.paradigm.scalableJudgeDesc },
+                ],
+              },
+            ].map((world, w) => {
+              const isNew = world.key === 'new';
+              return (
+                <FadeIn key={world.key} delay={0.1 + w * 0.1} className="h-full">
+                  <div className={`h-full bg-white p-8 md:p-12 border ${isNew ? 'border-navy' : 'border-gray-200'}`}>
+                    <p className={`text-sm font-medium ${isNew ? 'text-navy' : 'text-slate'}`}>{world.label}</p>
+                    <div className="mt-8 space-y-8">
+                      {world.items.map((item, i) => {
+                        const Icon = item.icon;
+                        return (
+                          <div key={item.title} className={i > 0 ? 'pt-8 border-t border-gray-200' : ''}>
+                            <h3 className="text-lg font-medium text-onyx flex items-center gap-2">
+                              <Icon className={`w-4 h-4 shrink-0 ${isNew ? 'text-navy' : 'text-slate'}`} aria-hidden="true" />
+                              {item.title}
+                            </h3>
+                            <p className={`mt-3 text-slate text-base font-light ${body}`}>{item.desc}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </FadeIn>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -191,68 +168,65 @@ export function HomePage() {
 
 
       {/* SECTION 4: SHOWCASE */}
-      <section id="showcase" className="py-32 px-8 md:px-16 lg:px-24 bg-slate-50 border-t border-gray-100 relative z-10">
-        <div className="max-w-screen-2xl mx-auto">
-          <Parallax offset={15}>
-            <FadeIn className="max-w-3xl mb-16">
-              <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium text-onyx ${lang === 'en' ? 'tracking-tight' : ''}`}>
-                {t.showcase.title}
-              </h2>
-            </FadeIn>
-          </Parallax>
+      <section id="showcase" className={`${SECTION_Y} ${SECTION_X} bg-slate-50 border-t border-gray-200 relative z-10 scroll-mt-20`}>
+        <div className={CONTAINER}>
+          <FadeIn className="max-w-3xl mb-16">
+            <h2 className={`text-3xl md:text-[2.5rem] leading-tight font-medium text-onyx ${tight}`}>
+              {t.showcase.title}
+            </h2>
+          </FadeIn>
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
             {showcaseProjects.map((item, i) => {
-              const Icon = showcaseIcons[item.title] ?? Layers;
               const live = item.status !== 'development';
               return (
                 <FadeIn key={item.title} delay={0.1 + i * 0.05} className="h-full">
-                  <div className="h-full bg-white p-10 md:p-12 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                    <div className="space-y-6">
-                      <div className="w-10 h-10 flex items-center justify-center border border-gray-100 bg-slate-50">
-                        <Icon className="w-4 h-4 text-slate" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-medium text-onyx tracking-tight">{item.title}</h3>
-                        <p className="mt-1 text-sm text-slate">{item.plain[lang]}</p>
-                      </div>
-                      <p className="text-slate text-sm leading-relaxed font-light">{item.scope[lang]}</p>
-                    </div>
-                    <div className="pt-8 mt-8 border-t border-gray-100 flex items-end justify-between gap-6">
-                      <div>
-                        <p className="text-2xl font-medium text-navy tabular-nums">{item.result[lang]}</p>
-                        {item.resultNote && (
-                          <p className="mt-1 text-xs text-slate">{item.resultNote[lang].split(' · ')[0]}</p>
-                        )}
-                      </div>
-                      <span className={`shrink-0 text-xs font-mono uppercase tracking-wider ${live ? 'text-emerald-600 font-semibold' : 'text-slate'}`}>
+                  <article className="h-full bg-white p-8 md:p-12 border border-gray-200 flex flex-col justify-between">
+                    <div>
+                      <p className={`text-sm ${live ? 'text-navy font-medium' : 'text-slate'}`}>
                         {live ? t.showcase.deployed : t.showcase.inDevelopment}
-                      </span>
+                      </p>
+                      <h3 className="mt-3 text-xl md:text-2xl font-medium text-onyx tracking-tight">{item.title}</h3>
+                      <p className="mt-1 text-sm text-slate">{item.plain[lang]}</p>
+                      <p className={`mt-6 text-slate text-base font-light ${body}`}>{item.scope[lang]}</p>
                     </div>
-                  </div>
+                    <div className="pt-8 mt-8 border-t border-gray-200">
+                      <p className="text-3xl font-light text-navy tabular-nums tracking-tight">{item.result[lang]}</p>
+                      {item.resultNote && (
+                        <p className="mt-1 text-sm text-slate">{item.resultNote[lang].split(' · ')[0]}</p>
+                      )}
+                    </div>
+                  </article>
                 </FadeIn>
               );
             })}
           </div>
 
-          <FadeIn delay={0.3} className="mt-12 text-center">
+          <FadeIn delay={0.3} className="mt-12 flex flex-col sm:flex-row gap-x-10 gap-y-4 justify-center items-center">
+            <Link
+              href={href('/architect')}
+              className="inline-flex items-center gap-2 text-sm font-medium text-onyx hover:text-navy underline underline-offset-4 decoration-gray-300 hover:decoration-navy transition-colors"
+            >
+              {th ? 'ดูผลงานทั้งหมด' : 'See all programmes'}
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
             <Link
               href="#advisory"
-              className="inline-flex items-center text-sm font-medium text-onyx hover:text-navy underline underline-offset-4 decoration-gray-300 hover:decoration-navy transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-onyx hover:text-navy underline underline-offset-4 decoration-gray-300 hover:decoration-navy transition-colors"
             >
-              <span>{t.showcase.cta}</span>
-              <ArrowRight className="w-3.5 h-3.5 ml-2 inline" />
+              {t.showcase.cta}
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </FadeIn>
         </div>
       </section>
 
       {/* SECTION 5: ADVISORY */}
-      <section id="advisory" className="py-32 px-8 md:px-16 lg:px-24 bg-white relative z-10 overflow-hidden">
+      <section id="advisory" className={`${SECTION_Y} ${SECTION_X} bg-white relative z-10 overflow-hidden scroll-mt-20`}>
         <div className="absolute inset-0 pointer-events-none opacity-[0.01] blueprint-grid z-0" />
         <div className="max-w-4xl mx-auto text-center space-y-12 relative z-10">
           <FadeIn>
-            <h2 className={`text-3xl md:text-[2.5rem] font-medium text-onyx max-w-2xl mx-auto leading-tight ${lang === 'en' ? 'tracking-tight' : ''} [text-wrap:balance]`}>
+            <h2 className={`text-3xl md:text-[2.5rem] font-medium text-onyx max-w-2xl mx-auto leading-tight ${tight} [text-wrap:balance]`}>
               {t.advisory.title}
             </h2>
           </FadeIn>
