@@ -33,7 +33,14 @@ const plexMono = IBM_Plex_Mono({
 // Per-page title, description, canonical and hreflang come from lib/seo.ts.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  icons: { apple: '/apple-touch-icon.png' },
+  // Listing icons here replaces Next's automatic app/icon.svg link, so every icon is named.
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-48.png', type: 'image/png', sizes: '48x48' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   // Google Search Console ownership (URL-prefix property https://nawapat.tech/).
   verification: { google: 'rvFi5sA03sY_5U_x1O7cM26Aylmz4Qgc3nVOcC_1u0A' },
 };
