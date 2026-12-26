@@ -253,7 +253,7 @@
 1. **Executive Hero:** ชื่อ `Dr. Nawapat Thamchob`, ตำแหน่ง `Senior Enterprise Architect & AI Strategist`, คำคมวิสัยทัศน์ภาษาไทย, วุฒิการศึกษา 3 ใบ (`Ph.D. in Communication Arts`, `MBA in International Marketing`, `B.B.A. in Computer & Finance`) และกรอบภาพ Portrait พร้อม `<DataNodes />`
 2. **Enterprise Transformations (Grid 2x2):**
    - *RPA Center of Excellence* (กว่า 20 ระบบ, ลดภาระงานกว่า 300 ชม./ปี)
-   - *AI Prompt Management* (คลัง Prompt ส่วนกลางระดับองค์กร)
+   - *AI Prompt Hub* (คลัง Prompt ส่วนกลางระดับองค์กร, ตัวอย่างที่ prompthub.nawapat.tech)
    - *SCADA & SAP Automation* (ท่อส่งข้อมูล SCADA อัตโนมัติและระบบ SAP แบบบูรณาการ)
    - *Competency 360 System* (ประเมินสมรรถนะดิจิทัล 100%, ลดเวลาจาก 2 สัปดาห์เหลือ 2 วัน)
 3. **Thought Leadership & Publications (Timeline List):**

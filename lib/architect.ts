@@ -23,6 +23,8 @@ export type Transformation = {
   year?: string;
   /** Shown as a badge on the home-page showcase. Defaults to deployed. */
   status?: 'deployed' | 'development';
+  /** Public demo of the system, linked from the showcase and the /architect table. */
+  demo?: string;
 };
 
 export type Publication = {
@@ -107,7 +109,7 @@ export const architect = {
       resultNote: { en: 'operational and enterprise data', th: 'ข้อมูลปฏิบัติการกับข้อมูลองค์กร' },
     },
     {
-      title: 'AI Prompt Management',
+      title: 'AI Prompt Hub',
       plain: { en: 'Shared library of AI prompts', th: 'คลังคำสั่ง AI ที่ใช้ร่วมกันทั้งองค์กร' },
       scope: {
         en: 'Built a central platform for the organisation’s prompt knowledge.',
@@ -115,6 +117,7 @@ export const architect = {
       },
       result: { en: 'Org-wide', th: 'ทั้งองค์กร' },
       resultNote: { en: 'one central prompt library', th: 'คลัง Prompt กลางแห่งเดียว' },
+      demo: 'https://prompthub.nawapat.tech',
     },
     {
       title: 'AI Readiness Assessment Platform',
@@ -129,6 +132,7 @@ export const architect = {
       result: { en: 'L1–L5', th: 'L1–L5' },
       resultNote: { en: 'individual readiness levels · in development', th: 'ระดับความพร้อมรายบุคคล · กำลังพัฒนา' },
       status: 'development',
+      demo: 'https://aiready.nawapat.tech',
     },
   ] as Transformation[],
 
@@ -137,7 +141,7 @@ export const architect = {
     'AI Readiness Assessment Platform',
     'Competency 360 System',
     'RPA Center of Excellence',
-    'AI Prompt Management',
+    'AI Prompt Hub',
   ],
 
   publications: [
@@ -180,6 +184,8 @@ export const architectText = {
     colInitiative: 'Initiative',
     colScope: 'What was built',
     colResult: 'Result',
+    demo: 'Try the live demo',
+    newTab: '(opens in a new tab)',
     publications: 'Thought leadership & publications',
     publicationsIntro: 'Writing on applied AI, automation and enterprise analytics.',
     kind: { book: 'Book', article: 'Research article' },
@@ -201,6 +207,8 @@ export const architectText = {
     colInitiative: 'โครงการ',
     colScope: 'สิ่งที่สร้าง',
     colResult: 'ผลลัพธ์',
+    demo: 'ลองใช้งานตัวอย่างจริง',
+    newTab: '(เปิดในแท็บใหม่)',
     publications: 'ผลงานเขียนและงานวิจัย',
     publicationsIntro: 'งานเขียนด้าน AI ประยุกต์ ระบบอัตโนมัติ และการวิเคราะห์ข้อมูลองค์กร',
     kind: { book: 'หนังสือ', article: 'บทความวิจัย' },

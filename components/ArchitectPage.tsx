@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SECTION_X, SECTION_Y } from '@/lib/layout';
 import { ArrowRight, CalendarDays, Mail } from 'lucide-react';
+import { DemoLink } from '@/components/DemoLink';
 import { FadeIn } from '@/components/FadeIn';
 import { AdvisoryContact } from '@/components/AdvisoryContact';
 import { useLanguage } from '@/i18n/LanguageContext';
@@ -130,6 +131,7 @@ export function ArchitectPage() {
                   <div className="md:col-span-4">
                     <h3 className="text-xl font-medium tracking-tight">{item.title}</h3>
                     <p className="mt-1 text-sm text-slate">{item.plain[lang]}</p>
+                    {item.demo && <DemoLink url={item.demo} className="mt-3" />}
                     {(item.org || item.year) && (
                       <p className="mt-1 text-sm text-slate">
                         {[item.org?.[lang], item.year].filter(Boolean).join(' · ')}

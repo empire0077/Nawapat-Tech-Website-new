@@ -16,6 +16,7 @@ import { KnowledgeExplorer } from '@/components/KnowledgeExplorer';
 import { AdvisoryContact, BUTTON_PRIMARY, BUTTON_SECONDARY } from "@/components/AdvisoryContact";
 import { BOOKING_URL } from "@/lib/contact";
 import { architect, projectId, type Transformation } from '@/lib/architect';
+import { DemoLink } from '@/components/DemoLink';
 
 /** Home-page showcase: the projects named in architect.showcase, in that order. */
 const showcaseProjects: Transformation[] = architect.showcase
@@ -186,15 +187,17 @@ export function HomePage() {
               const live = item.status !== 'development';
               return (
                 <FadeIn key={item.title} delay={0.1 + i * 0.05} className="h-full">
-                  <Link
-                    href={href(`/architect#${projectId(item.title)}`)}
-                    className="group h-full bg-white p-8 md:p-12 border border-gray-200 hover:border-onyx transition-colors flex flex-col justify-between"
-                  >
+                  {/* The title link covers the whole card; the demo link sits above it. */}
+                  <article className="group relative h-full bg-white p-8 md:p-12 border border-gray-200 hover:border-onyx transition-colors flex flex-col justify-between">
                     <div>
                       <p className={`text-sm ${live ? 'text-navy font-medium' : 'text-slate'}`}>
                         {live ? t.showcase.deployed : t.showcase.inDevelopment}
                       </p>
-                      <h3 className="mt-3 text-xl md:text-2xl font-medium text-onyx tracking-tight group-hover:text-navy transition-colors">{item.title}</h3>
+                      <h3 className="mt-3 text-xl md:text-2xl font-medium text-onyx tracking-tight group-hover:text-navy transition-colors">
+                        <Link href={href(`/architect#${projectId(item.title)}`)} className="after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-navy after:focus-visible:outline-offset-2">
+                          {item.title}
+                        </Link>
+                      </h3>
                       <p className="mt-1 text-sm text-slate">{item.plain[lang]}</p>
                       <p className={`mt-6 text-onyx/90 text-base ${body}`}>{item.scope[lang]}</p>
                     </div>
@@ -203,8 +206,9 @@ export function HomePage() {
                       {item.resultNote && (
                         <p className="mt-1 text-sm text-slate">{item.resultNote[lang].split(' · ')[0]}</p>
                       )}
+                      {item.demo && <DemoLink url={item.demo} className="relative z-10 mt-6" />}
                     </div>
-                  </Link>
+                  </article>
                 </FadeIn>
               );
             })}
