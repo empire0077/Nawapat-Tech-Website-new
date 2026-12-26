@@ -26,9 +26,9 @@ export const siteText = {
       'What nawapat.tech collects, why, which service providers are involved, and your rights under Thailand’s Personal Data Protection Act (PDPA).',
   },
   th: {
-    title: 'ดร. นวภัทร์ ธรรมชอบ | กลยุทธ์ AI | สถาปัตยกรรมองค์กร',
+    title: 'ดร. นวภัทร์ ธรรมชอบ | AI Strategy | สถาปัตยกรรมองค์กร',
     description:
-      'ดร. นวภัทร์ ธรรมชอบ สถาปนิกองค์กร (Enterprise Architect) ผู้เชี่ยวชาญด้านสถาปัตยกรรม AI สถาปัตยกรรมระดับองค์กร การเปลี่ยนผ่านสู่ดิจิทัล และระบบองค์กรอัจฉริยะ',
+      'ดร. นวภัทร์ ธรรมชอบ สถาปนิกองค์กรและนักวางกลยุทธ์ AI ผู้เชี่ยวชาญด้านสถาปัตยกรรม AI สถาปัตยกรรมองค์กร การเปลี่ยนผ่านสู่ดิจิทัล และระบบอัจฉริยะ',
     architectTitle: 'สถาปนิก | ดร. นวภัทร์ ธรรมชอบ',
     architectDescription:
       'ประวัติ งานวิจัย และผลงานการเปลี่ยนผ่านองค์กรของ ดร. นวภัทร์ ธรรมชอบ สถาปนิกองค์กรและนักวางกลยุทธ์ AI',
