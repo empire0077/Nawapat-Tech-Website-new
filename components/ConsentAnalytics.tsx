@@ -45,6 +45,12 @@ function clearGaCookies() {
   }
 }
 
+/** Opt this page out of GA until it is reloaded, and remove GA's cookies. */
+function stopGa() {
+  (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true;
+  clearGaCookies();
+}
+
 /**
  * Consent banner plus Google Analytics 4. GA's script is only added after the visitor
  * accepts, and only on the production domain. Clicks on "Book a call" and email links
@@ -61,31 +67,47 @@ export function ConsentAnalytics() {
     const saved = localStorage.getItem(CONSENT_KEY) as Consent;
     setConsent(saved);
     setOpen(saved === null);
+    if (saved === 'denied') clearGaCookies();
     setOnProd(GA_HOSTS.includes(window.location.hostname));
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
   }, []);
 
-  // Send contact clicks as events while GA is active.
+  // While GA is active, send contact clicks as events, and stop GA here too if consent is
+  // withdrawn in another tab ('storage') or while this page sat in the back/forward cache ('pageshow').
   useEffect(() => {
     if (consent !== 'granted') return;
+    const stillGranted = () => {
+      const saved = localStorage.getItem(CONSENT_KEY) as Consent;
+      if (saved === 'granted') return true;
+      stopGa();
+      setConsent(saved);
+      return false;
+    };
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest('a');
       const href = a?.getAttribute('href') ?? '';
-      if (!window.gtag) return;
+      if (!window.gtag || !stillGranted()) return;
       if (BOOKING_URL && href.startsWith(BOOKING_URL)) window.gtag('event', 'book_call', { link_url: href });
       else if (href.startsWith('mailto:')) window.gtag('event', 'email_click');
     };
     document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
+    window.addEventListener('storage', stillGranted);
+    window.addEventListener('pageshow', stillGranted);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      window.removeEventListener('storage', stillGranted);
+      window.removeEventListener('pageshow', stillGranted);
+    };
   }, [consent]);
 
   const choose = (value: 'granted' | 'denied') => {
     localStorage.setItem(CONSENT_KEY, value);
-    if (value === 'denied' && consent === 'granted') {
-      (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true;
-      clearGaCookies();
+    if (value === 'denied') {
+      // Opt out only where GA ran: the flag would also block a later Accept on this page.
+      if (consent === 'granted') stopGa();
+      else clearGaCookies();
     }
     setConsent(value);
     setOpen(false);
